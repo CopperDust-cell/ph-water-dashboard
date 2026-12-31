@@ -46,16 +46,6 @@ put('last-dam', 'damnow', (d) => day(d3.max(d, (r) => r.date)));
 const lastA = (d) => d.filter((r) => r.kind === 'reading').at(-1);
 put('a-now', 'angatall', (d) => f1(lastA(d).level_m));
 put('a-date', 'angatall', (d) => shortDay(lastA(d).date));
-for (const g of ['Angat', 'Ipo', 'La Mesa']) {
-  const id = g.replace(' ', ''), of = (d) => d.find((r) => r.dam === g);
-  put('lv-' + id, 'damnow', (d) => f2(of(d).level_m));
-  put('nh-' + id, 'damnow', (d) => f2(of(d).normal_high_m));
-  put('gp-' + id, 'damnow', (d) => signed(of(d).gap_m, f2));
-  put('age-' + id, 'damnow', (d) => {
-    const r = of(d), n = Math.round((Date.parse(new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Manila'})) - Date.parse(r.date)) / 864e5);
-    return day(r.date) + (n < 0 ? '' : n === 0 ? ', today' : n === 1 ? ', yesterday' : ', ' + n + ' days ago');
-  });
-}
 
 // tables
 function cell(tr, text, cls) { const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; tr.append(td); return td; }
@@ -91,9 +81,10 @@ function frame(el, src) {
   p.textContent = st === 'error' || st === 'missing' ? 'This chart’s data didn’t load.' : '—'; el.append(p); return null;
 }
 function tipFor(el) {
-  const t = document.createElement('div'); t.className = 'pg-tip'; el.append(t);
+  const t = document.createElement('div'); let wait; t.className = 'pg-tip'; el.append(t);
   return {
     show(x, y, head, rows) {
+      clearTimeout(wait);
       const h = document.createElement('div'); h.textContent = head; h.style.color = 'var(--color-fg)';
       t.replaceChildren(h, ...rows.map(([c, label, v]) => {
         const d = document.createElement('div'); if (c) { const i = document.createElement('i'); i.style.background = c; d.append(i); }
@@ -102,10 +93,11 @@ function tipFor(el) {
       const w = t.offsetWidth, W = el.clientWidth;
       t.style.left = Math.max(0, Math.min(W - w, x + 12 + w > W ? x - w - 12 : x + 12)) + 'px'; t.style.top = Math.max(0, y) + 'px'; t.style.visibility = 'visible';
     },
-    hide() { t.style.visibility = 'hidden'; }
+    hide() { t.style.visibility = 'hidden'; },
+    leave(e) { clearTimeout(wait); if (e.pointerType === 'mouse') this.hide(); else wait = setTimeout(() => this.hide(), 4000); }
   };
 }
-const svgIn = (el, W, H, label) => d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', label);
+const svgIn = (el, W, H, label) => d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', label).style('touch-action', 'pan-y');
 const barPath = (x, y, w, h, r) => { r = Math.min(r, w, h / 2); return `M${x},${y}h${w - r}a${r},${r} 0 0 1 ${r},${r}v${h - 2 * r}a${r},${r} 0 0 1 ${-r},${r}h${-(w - r)}z`; };
 function hbars(el, rows, o) {
   const W = el.clientWidth, step = 46, H = rows.length * step, x = d3.scaleLinear([0, o.max], [0, Math.max(40, W - o.valueWidth)]);
@@ -116,7 +108,7 @@ function hbars(el, rows, o) {
   g.append('path').attr('d', (d) => barPath(0, 20, Math.max(2, x(o.value(d))), 14, 4)).style('fill', o.color);
   g.append('text').attr('class', 'val').attr('y', 31.5).attr('x', (d) => (o.track ? x(o.max) : x(o.value(d))) + 8).text(o.text);
   g.append('rect').attr('width', W).attr('height', step).attr('fill', 'transparent')
-    .on('pointerenter pointermove pointerdown', (e, d) => { const [px, py] = d3.pointer(e, el); tip.show(px, py - 8, o.name(d), o.tip(d)); }).on('pointerleave', () => tip.hide());
+    .on('pointerenter pointermove pointerdown', (e, d) => { const [px, py] = d3.pointer(e, el); tip.show(px, py - 8, o.name(d), o.tip(d)); }).on('pointerleave', (e) => tip.leave(e));
 }
 function grid(svg, y, ticks, l, r, fmt) {
   svg.selectAll('.gl').data(ticks).join('g').attr('transform', (d) => `translate(0,${y(d)})`).call((g) => {
@@ -128,7 +120,7 @@ const yy = (W) => (d) => W < 460 ? '’' + String(d).slice(2) : d;
 
 // ---- what the wall is showing
 const SLOTS = 288, LAST = 2026, LIVE = [], SET = [];
-const state = {isle: 'all', use: null, plan: 'building', view: 'tap', lens: 'total', slot: 0, year: 2026, mode: 'clock', timer: null};
+const state = {isle: 'all', use: null, dam: 'Angat', pick: 2026, ticks: new Set(), loss: {may: 20, mw: null}, plan: 'building', view: 'tap', lens: 'total', slot: 0, year: 2026, mode: 'clock', timer: null};
 const isDay = () => state.view !== 'years';
 const VIEW = {
   tap: {src: 'tapday', f: f0, unit: ' million litres', short: ' ML', keys: [['maynilad', 'var(--may)'], ['manilawater', 'var(--mw)'], ['district', 'var(--dist)']]},
@@ -144,6 +136,7 @@ function layers() {
   const rest = [(d) => d[i + '_used'], C.direct];
   return state.lens === 'used' ? [rest] : [[(d) => d[i + '_total'] - d[i + '_used'], C.power], rest];
 }
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NAMES = {all: 'Nationwide', luz: 'Luzon', vis: 'Visayas', min: 'Mindanao'};
 const manila = (o) => new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Manila', ...o}).format(new Date());
 const hms = () => manila({hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'}).split(':').map(Number);
@@ -162,7 +155,22 @@ function live(name, get) { LIVE.push(name); dash.draw(name, (el) => { const r = 
 live('r-time', () => state.mode === 'clock' ? manila({hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}) : hhmm(state.slot));
 live('r-year', () => state.year);
 live('chip-year', () => state.year);
-live('r-total', (r) => V().f(main(r)));
+LIVE.push('r-total');
+let shown = null, run = 0;
+dash.draw('r-total', (el) => {
+  const r = cur(); cancelAnimationFrame(run); if (!r) { el.textContent = '—'; return; }
+  const to = main(r), f = V().f, kind = state.view + state.lens, from = shown && shown.kind === kind && shown.isle !== state.isle && !still() ? shown.v : null, t0 = performance.now();
+  shown = {kind, isle: state.isle, v: to};
+  if (from == null) { el.textContent = f(to); return; }
+  const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 450)); el.textContent = f(from + (to - from) * d3.easeCubicOut(k)); if (k < 1) run = requestAnimationFrame(step); };
+  run = requestAnimationFrame(step);
+});
+// how much has gone since the page was opened
+const born = Date.now(), perSecond = () => { const g = isDay() && rowsOf(V().src); return g ? main(g[SLOTS]) * 1e6 / 86400 : null; };
+dash.draw('tick', (el) => { const p = perSecond(); el.textContent = p == null ? '—' : f0(p * (Date.now() - born) / 1000); });
+dash.draw('rate', (el) => { const p = perSecond(); el.textContent = p == null ? '—' : f0(p); });
+SET.push('tick', 'rate');
+setInterval(() => { if (!document.hidden && isDay()) dash.draw('tick'); }, still() ? 1000 : 100);
 [1, 2, 3, 4, 5, 6, 7].forEach((n) => { SET.push('isle-' + n); dash.draw('isle-' + n, (el) => { el.textContent = n > 3 && state.isle === 'all' ? 'nationwide' : NAMES[state.isle]; }); });
 live('x-share', (r) => { const t = state.view === 'tap' ? r.total : r[state.lens]; return t ? f0(100 * main(r) / t) + '%' : '—'; });
 function putIsle(name, src, get) { SET.push(name); dash.draw(name, (el) => { const d = (rowsOf(src) || []).find((x) => (x.isle || x.island_group) === state.isle || x.island_group === NAMES[state.isle]); el.textContent = d ? get(d) : '—'; }); }
@@ -178,14 +186,57 @@ live('n-tap', (r) => state.view === 'now' ? f2(r.tap) : '—');
 live('r-chg', (r) => { if (isDay()) return '—'; const p = rowsOf('years').find((d) => d.year === r.year - 1); return p ? signed(100 * (main(r) / main(p) - 1), f1) + '%' : '—'; });
 live('r-stress', (r) => isDay() ? '—' : f1(r.stress_pct) + '%');
 live('r-power', (r) => isDay() ? '—' : f1(state.isle === 'all' ? r.power : r[state.isle + '_total'] - r[state.isle + '_used']));
-SET.push('n-year', 'mt-avg', 'uses', 'll-now', 'll-date');
+SET.push('n-year', 'mt-avg', 'uses', 'll-now', 'll-date', 'pk-ml', 'pk-n', 'pk-pct');
 put('n-year', 'years', (d) => { const r = d.find((x) => x.year === LAST); return f1(state.isle === 'all' ? r[state.lens] : r[state.isle + '_' + state.lens]); });
+
+// ---- the picked dam
+const damsHere = () => (rowsOf('damnow') || []).filter((d) => state.isle === 'all' || HOME(d) === state.isle);
+const dam = () => { const g = damsHere(); return g.find((d) => d.dam === state.dam) || g[0] || null; };
+const DAM = ['dam-chips', 'dam-gauge', 'dm-name', 'dm-age', 'dm-level', 'dm-nh', 'dm-gap', 'dm-chg'];
+SET.push(...DAM);
+function putDam(name, get) { dash.draw(name, (el) => { const d = dam(); el.textContent = d ? get(d) : '—'; }); }
+putDam('dm-name', (d) => d.dam);
+putDam('dm-level', (d) => f2(d.level_m));
+putDam('dm-nh', (d) => d.normal_high_m == null ? '—' : f2(d.normal_high_m));
+putDam('dm-gap', (d) => d.gap_m == null ? '—' : signed(d.gap_m, f2));
+putDam('dm-chg', (d) => d.change_24h_m == null ? 'Not given' : d.change_24h_m === 0 ? 'None' : signed(d.change_24h_m, f2) + ' m');
+putDam('dm-age', (d) => {
+  const n = Math.round((Date.parse(new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Manila'})) - Date.parse(d.date)) / 864e5);
+  return day(d.date) + (n < 0 ? '' : n === 0 ? ', today' : n === 1 ? ', yesterday' : ', ' + n + ' days ago');
+});
+function pickDam(name) { state.dam = name; keep(); controls(); DAM.forEach((n) => dash.draw(n)); dash.draw('map'); }
+function pickIsle(k) { state.isle = k; go(); }
+
+// ---- ticked projects, and what the loss sliders say
+const ticked = () => (rowsOf('projects') || []).filter((r) => state.ticks.has(r.project) && (state.isle === 'all' || r.island_group === NAMES[state.isle]));
+const sum = (rows) => rows.reduce((a, r) => a + r.ml_day, 0);
+dash.draw('pk-ml', (el) => { const v = sum(ticked()); el.textContent = v % 1 ? f1(v) : f0(v); });
+dash.draw('pk-n', (el) => { const n = ticked().length; el.textContent = n + (n === 1 ? ' project' : ' projects'); });
+dash.draw('pk-pct', (el) => { const t = (rowsOf('project_totals') || []).find((x) => x.isle === state.isle), p = t && t.now_ml ? 100 * sum(ticked()) / t.now_ml : null; el.textContent = p == null ? '—' : (p < 10 ? f1 : f0)(p) + '%'; });
+const LOSS = [['may', 'Maynilad'], ['mw', 'Manila Water']];
+const lossOf = (k, u) => { const g = (rowsOf('losswater') || []).find((x) => x.utility === u); return g ? {...g, pct: state.loss[k] == null ? g.now_pct : state.loss[k]} : null; };
+const freed = () => { const g = LOSS.map(([k, u]) => lossOf(k, u)); return g.every(Boolean) ? g.reduce((a, d) => a + d.put_in_ml * (d.now_pct - d.pct) / 100, 0) : null; };
+const PCT = (v) => f1(v) + '%';
+LOSS.forEach(([k, u]) => {
+  dash.draw('wi-' + k + '-v', (el) => { const d = lossOf(k, u); el.textContent = d ? PCT(d.pct) : '—'; });
+  dash.draw('wi-' + k + '-now', (el) => { const d = lossOf(k, u); el.textContent = d ? PCT(d.now_pct) : '—'; });
+});
+dash.draw('wi-total', (el) => { const v = freed(); el.textContent = v == null ? '—' : signed(v, f0); });
+dash.draw('wi-people', (el) => { const v = freed(), g = rowsOf('refs'); if (v == null || !g) { el.textContent = '—'; return; } const n = v * 1e6 / g[0].un_high_l; el.textContent = n >= 1e6 ? f1(n / 1e6) + ' million' : f0(Math.round(n / 1000) * 1000); });
+dash.draw('wi-bars', (el) => {
+  const v = freed(), g = rowsOf('projects'); el.replaceChildren(); if (v == null || !g) { el.textContent = '—'; return; }
+  const rows = [{n: 'Your change', v: Math.max(0, v), you: true}, ...g.filter((r) => r.status === 'building' && r.island_group === 'Luzon').sort((a, b) => b.ml_day - a.ml_day).slice(0, 2).map((r) => ({n: r.project + ', being built', v: r.ml_day}))];
+  hbars(el, rows, {max: Math.max(600, d3.max(rows, (d) => d.v)), valueWidth: 120, name: (d) => d.n, value: (d) => d.v, color: (d) => d.you ? 'var(--flow)' : '#5d7680', text: (d) => f0(d.v) + ' million litres',
+    aria: 'Million litres a day: ' + rows.map((d) => d.n + ' ' + f0(d.v)).join(', '), tip: (d) => [[null, 'A day', f0(d.v) + ' million litres']]});
+});
+function drawLoss() { controls(); ['wi-may-v', 'wi-mw-v', 'wi-total', 'wi-people', 'wi-bars'].forEach((n) => dash.draw(n)); }
 
 const plans = (rows) => rows.filter((r) => r.status === state.plan && (state.isle === 'all' || r.island_group === NAMES[state.isle]));
 function controls() {
   // a part shows only when every condition it carries is met
-  const now = {'data-view': state.view, 'data-only': state.lens, 'data-isle': state.isle, 'data-est': state.year === LAST ? 'yes' : 'no', 'data-use': state.use ? 'some' : 'none'};
-  each('[data-view],[data-only],[data-isle],[data-est],[data-use]', (p) => { p.hidden = Object.keys(now).some((a) => p.hasAttribute(a) && !p.getAttribute(a).split(' ').includes(now[a])); });
+  const now = {'data-view': state.view, 'data-only': state.lens, 'data-isle': state.isle, 'data-est': state.year === LAST ? 'yes' : 'no', 'data-use': state.use ? 'some' : 'none',
+    'data-nh': dam() && dam().normal_high_m == null ? 'no' : 'yes', 'data-pick': ticked().length ? 'some' : 'none', 'data-pickest': state.pick === LAST ? 'yes' : 'no', 'data-wi': (([v]) => v == null || Math.abs(v) < .5 ? 'same' : v > 0 ? 'more' : 'less')([freed()])};
+  each(Object.keys(now).map((a) => '[' + a + ']').join(), (p) => { p.hidden = Object.keys(now).some((a) => p.hasAttribute(a) && !p.getAttribute(a).split(' ').includes(now[a])); });
   each('[data-isle-pick]', (b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-isle-pick') === state.isle)));
   each('[data-plan]', (b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-plan') === state.plan)));
   const g = rowsOf('projects');
@@ -194,12 +245,38 @@ function controls() {
   each('#slot', (i) => { i.value = state.slot; i.setAttribute('aria-valuetext', hhmm(state.slot)); });
   each('#yearslot', (i) => { i.value = state.year; i.setAttribute('aria-valuetext', String(state.year)); });
   each('#lens', (i) => { i.value = state.lens; });
+  each('#yr-prev', (b) => { b.disabled = state.pick <= 2015; });
+  each('#yr-next', (b) => { b.disabled = state.pick >= LAST; });
   each('#sync', (b) => b.setAttribute('aria-pressed', String(state.mode === 'clock')));
   each('#play', (b) => b.setAttribute('aria-pressed', String(state.mode === 'play')));
   each('#play .on', (s) => { s.hidden = state.mode === 'play'; });
   each('#play .off', (s) => { s.hidden = state.mode !== 'play'; });
 }
-function go(tick) { controls(); LIVE.forEach((n) => dash.draw(n)); if (!tick) SET.forEach((n) => dash.draw(n)); }
+// ---- the address holds the island, tab, year and dam, so a link opens the same view
+function keep() {
+  const q = new URLSearchParams();
+  if (state.isle !== 'all') q.set('island', NAMES[state.isle].toLowerCase());
+  if (state.view !== 'tap') q.set('show', state.view === 'now' ? 'all-water' : 'years');
+  if (state.view === 'years' && state.year !== LAST) q.set('year', state.year);
+  if (state.view !== 'tap' && state.lens === 'used') q.set('without', 'hydropower');
+  if (state.dam !== 'Angat' && dam() && dam().dam === state.dam) q.set('dam', state.dam);
+  const hash = String(q);
+  if (hash !== location.hash.slice(1)) history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search);
+}
+function restore() {
+  const q = new URLSearchParams(location.hash.slice(1)), isle = Object.keys(NAMES).find((k) => NAMES[k].toLowerCase() === q.get('island')), year = Number(q.get('year'));
+  state.isle = isle || 'all'; state.view = {'all-water': 'now', years: 'years'}[q.get('show')] || 'tap'; state.lens = q.get('without') === 'hydropower' ? 'used' : 'total';
+  state.year = year >= 2015 && year < LAST ? Math.round(year) : LAST; state.mode = state.view === 'years' && state.year !== LAST ? 'hold' : 'clock'; state.dam = q.get('dam') || 'Angat';
+}
+restore();
+addEventListener('hashchange', () => { stop(); restore(); go(); });
+each('#share', (b) => b.addEventListener('click', async () => {
+  const say = (id) => ['share-ok', 'share-no'].forEach((k) => each('#' + k, (p) => { p.hidden = k !== id; }));
+  say(null);
+  if (navigator.share) { try { await navigator.share({title: document.title, url: location.href}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(location.href); say('share-ok'); } catch { say('share-no'); }
+}));
+function go(tick) { controls(); LIVE.forEach((n) => dash.draw(n)); if (!tick) SET.forEach((n) => dash.draw(n)); if (state.mode !== 'play') keep(); }
 function stop() { clearInterval(state.timer); state.timer = null; }
 function latest() { stop(); state.mode = 'clock'; state.slot = clockSlot(); state.year = LAST; go(); }
 function view(v) { state.view = v; latest(); }
@@ -208,7 +285,28 @@ each('#slot', (i) => i.addEventListener('input', () => { stop(); state.mode = 'h
 each('#yearslot', (i) => i.addEventListener('input', () => { stop(); state.year = Number(i.value); state.mode = state.year === LAST ? 'clock' : 'hold'; go(); }));
 each('#lens', (i) => i.addEventListener('change', () => { state.lens = i.value === 'used' ? 'used' : 'total'; go(); }));
 each('#sync', (b) => b.addEventListener('click', latest));
-each('[data-isle-pick]', (b) => b.addEventListener('click', () => { state.isle = b.getAttribute('data-isle-pick'); go(); }));
+each('[data-isle-pick]', (b) => b.addEventListener('click', () => pickIsle(b.getAttribute('data-isle-pick'))));
+// ---- the menu that jumps to a section
+function menu(open) { each('#menu', (b) => b.setAttribute('aria-expanded', String(open))); each('#menu-list', (l) => { l.hidden = !open; }); }
+each('#menu', (b) => b.addEventListener('click', () => menu(b.getAttribute('aria-expanded') !== 'true')));
+each('[data-go]', (b) => b.addEventListener('click', () => { menu(false); each('#' + b.getAttribute('data-go'), (p) => p.scrollIntoView({behavior: still() ? 'auto' : 'smooth', block: 'start'})); }));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.wl-bar')) menu(false); });
+// ---- sliders, ticks and years
+LOSS.forEach(([k]) => each('#wi-' + k, (i) => i.addEventListener('input', () => { state.loss[k] = Number(i.value); drawLoss(); })));
+each('#wi-reset', (b) => b.addEventListener('click', () => { LOSS.forEach(([k, u]) => { state.loss[k] = null; const d = lossOf(k, u); if (d) each('#wi-' + k, (i) => { i.value = d.now_pct; }); }); drawLoss(); }));
+each('#pk-clear', (b) => b.addEventListener('click', () => { state.ticks.clear(); go(); }));
+const YEAR = ['yp-year', 'yp-total', 'yp-used', 'yp-tap', 'yp-stress', 'yp-spend', 'yearchart', 'stresschart', 'spendchart'];
+function pickYear(y) { state.pick = Math.max(2015, Math.min(LAST, y)); controls(); YEAR.forEach((n) => dash.draw(n)); }
+each('#yr-prev', (b) => b.addEventListener('click', () => pickYear(state.pick - 1)));
+each('#yr-next', (b) => b.addEventListener('click', () => pickYear(state.pick + 1)));
+const putYear = (name, get) => dash.draw(name, (el) => { const d = (rowsOf('years') || []).find((x) => x.year === state.pick); el.textContent = d ? get(d) : '—'; });
+putYear('yp-year', (d) => d.year);
+putYear('yp-total', (d) => f1(d.total));
+putYear('yp-used', (d) => f1(d.used));
+putYear('yp-tap', (d) => f2(d.tap));
+putYear('yp-stress', (d) => f1(d.stress_pct) + '%');
+putYear('yp-spend', (d) => f1(d.spending_php_bn));
 each('[data-plan]', (b) => b.addEventListener('click', () => { state.plan = b.getAttribute('data-plan'); controls(); dash.draw('plan-rows'); }));
 each('#play', (b) => b.addEventListener('click', () => {
   if (state.mode === 'play') { stop(); state.mode = 'hold'; go(); return; }
@@ -227,7 +325,9 @@ dash.onData(controls);
 SET.push('use-rows', 'plan-rows');
 dash.draw('plan-rows', (tb) => tb.replaceChildren(...plans(rowsOf('projects') || []).map((r) => {
   const tr = document.createElement('tr'); tr.dataset.key = r.project;
-  const first = cell(tr, r.project, 'wrap'), sm = document.createElement('small'); sm.textContent = r.kind + ', ' + r.island_group; first.append(sm);
+  const lab = document.createElement('label'), box = document.createElement('input'), txt = document.createElement('span'), sm = document.createElement('small');
+  lab.className = 'wl-pick'; box.type = 'checkbox'; box.checked = state.ticks.has(r.project); sm.textContent = r.kind + ', ' + r.island_group; txt.append(r.project, sm); lab.append(box, txt); cell(tr, '', 'wrap').append(lab);
+  box.addEventListener('change', () => { if (box.checked) state.ticks.add(r.project); else state.ticks.delete(r.project); controls(); ['pk-ml', 'pk-n', 'pk-pct'].forEach((n) => dash.draw(n)); });
   cell(tr, r.ml_day % 1 ? f1(r.ml_day) : f0(r.ml_day)); linked(cell(tr, '', 'l wrap'), r.when, r.url); return tr;
 })));
 dash.draw('use-rows', (tb) => tb.replaceChildren(...(rowsOf('islanduse') || []).filter((r) => state.isle === 'all' || r.island_group === NAMES[state.isle]).map((r) => {
@@ -273,6 +373,40 @@ dash.draw('uses', {
   }
 });
 
+// ---- dam chips and the tank
+dash.draw('dam-chips', (el) => {
+  const now = dam();
+  d3.select(el).selectAll('button').data(damsHere(), (d) => d.dam).join((enter) => { const b = enter.append('button').attr('type', 'button').on('click', (e, d) => pickDam(d.dam)); b.append('i'); b.append('span').text((d) => d.dam); return b; })
+    .attr('aria-pressed', (d) => String(now && d.dam === now.dam)).each(function (d) { d3.select(this).select('i').style('background', tone(d)); if (now && d.dam === now.dam) el.scrollLeft = this.offsetLeft - (el.clientWidth - this.offsetWidth) / 2; });
+});
+dash.draw('dam-gauge', {
+  mount: () => ({}),
+  update(el, made) {
+    const d = dam(); if (!d || d.normal_high_m == null) { el.replaceChildren(); made.w = 0; return; }
+    const W = Math.max(130, el.clientWidth), H = 220, T = W < 200 ? 70 : 104, top = 8, bot = H - 8, nh = d.normal_high_m, y = d3.scaleLinear([Math.min(nh - 35, d.level_m - 4), nh + 6], [bot, top]), first = made.w !== W;
+    if (first) {
+      el.replaceChildren(); made.w = W;
+      const svg = svgIn(el, W, H, ''); made.svg = svg;
+      svg.append('clipPath').attr('id', 'tank-clip').append('rect').attr('x', 1).attr('y', top).attr('width', T).attr('height', bot - top).attr('rx', 10);
+      svg.append('rect').attr('x', 1).attr('y', top).attr('width', T).attr('height', bot - top).attr('rx', 10).style('fill', '#081014').style('stroke', '#3a5863').style('stroke-width', 1.5);
+      made.water = svg.append('g').attr('clip-path', 'url(#tank-clip)').append('g').attr('transform', `translate(0,${bot})`);
+      const wave = d3.range(0, T + 121, 5).map((x) => [x, 3 * Math.sin(x / 60 * 2 * Math.PI)]);
+      made.water.append('path').attr('class', 'wl-wave').attr('d', d3.line()(wave) + `V${H * 2}H0Z`).style('fill', C.tap).style('fill-opacity', .8);
+      made.lines = svg.append('g');
+      made.num = svg.append('text').attr('class', 'val').attr('x', 1 + T / 2).attr('text-anchor', 'middle').style('font-size', T < 100 ? '15px' : '18px').style('font-weight', 600);
+    }
+    made.svg.attr('aria-label', d.dam + ' is at ' + f2(d.level_m) + ' metres, ' + f2(Math.abs(d.gap_m)) + ' metres ' + (d.gap_m < 0 ? 'below' : 'above') + ' its normal high level');
+    const marks = [[nh, 'Normal high'], [nh - 10, '10 m below'], [nh - 20, '20 m below'], ...(d.dam === 'Angat' ? [[180, 'Minimum']] : [[nh - 30, '30 m below']])];
+    made.lines.selectAll('g').data(marks).join((en) => { const g = en.append('g'); g.append('line'); g.append('text'); return g; }).attr('transform', ([v]) => `translate(0,${y(v)})`).each(function ([, t], i) {
+      const g = d3.select(this); g.select('line').attr('x1', 1).attr('x2', T + 8).style('stroke', i ? 'var(--cds-chart-reference)' : 'var(--color-fg)').style('stroke-dasharray', i ? '2 4' : '5 3');
+      g.select('text').attr('x', T + 12).attr('dy', '.34em').text(t).style('fill', i ? null : 'var(--color-fg)');
+    });
+    const go_ = (sel) => still() ? sel : sel.transition().duration(first ? 900 : 550).ease(d3.easeCubicOut);
+    go_(made.water).attr('transform', `translate(0,${y(d.level_m)})`);
+    made.num.attr('y', Math.min(bot - 10, y(d.level_m) + 30)).text(f1(d.level_m) + ' m');
+  }
+});
+
 // ---- the map
 const TINT = {L: '#24505f', V: '#2f6b6a', M: '#3a5470', O: '#28333a'}, LAND = {luz: 'L', vis: 'V', min: 'M'};
 const BOX = {all: [[116.9, 4.9], [127.0, 19.0]], luz: [[119.4, 12.3], [124.6, 18.95]], vis: [[121.6, 8.75], [126.0, 12.8]], min: [[121.6, 5.3], [126.8, 10.05]]};
@@ -285,7 +419,8 @@ const SERVES = {'boracay-water': ['Boracay', 121.93, 11.97, 1], mcwd: ['Metro Ce
 const BESIDE = {Ambuklao: [1, -6], Binga: [1, 5], 'San Roque': [1, 1], Pantabangan: [1, 0], Magat: [1, 0], Angat: [1, -3], Ipo: [-1, -5], 'La Mesa': [-1, 8], Caliraya: [1, 5], 'Lake Lanao': [-1, 0], Pulangi: [1, 0]};
 const HOME = (d) => d.lat > 12 ? 'luz' : 'min', ISLE = {Luzon: 'luz', Visayas: 'vis', Mindanao: 'min'};
 const tone = (d) => d.gap_m == null ? '#8aa3ad' : d.gap_m >= -1 ? 'var(--near)' : d.gap_m >= -10 ? 'var(--mid)' : 'var(--far)';
-function buildMap(el) {
+const ISLAND = {L: 'luz', V: 'vis', M: 'min'}, partOf = ([g, c]) => g === 'O' ? (c[1] < 7.6 ? 'M' : 'L') : g;
+function buildMap(el, from) {
   el.replaceChildren();
   const isle = state.isle, all = isle === 'all', use = state.use, W = Math.max(280, el.clientWidth), proj = d3.geoMercator().center([122.05, 12.25]).scale(1).translate([0, 0]);
   const [lo, hi] = BOX[isle], a = proj(lo), b = proj(hi), k = W / (b[0] - a[0]), H = Math.round((a[1] - b[1]) * k);
@@ -293,11 +428,12 @@ function buildMap(el) {
   const u = W < 460 ? 1 : Math.min(1.35, W / 460), dams = rowsOf('damnow') || [];
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
     .attr('aria-label', 'Map of ' + (all ? 'Luzon, Visayas and Mindanao' : NAMES[isle]) + (use ? ' with ' + use.toLowerCase() + ' water permits by region' : ' with dams. Metres from normal high level: ' + dams.filter((d) => all || HOME(d) === isle).map((d) => d.dam + ' ' + (d.gap_m == null ? 'not given' : d.gap_m)).join(', ')));
-  svg.append('g').selectAll('path').data(window.PHGEO || []).join('path').attr('d', ([, c]) => {
+  svg.append('g').selectAll('path').data(window.PHGEO || []).join('path').attr('class', 'land').attr('d', ([, c]) => {
     let t = ''; for (let i = 0; i < c.length; i += 2) { const p = proj([c[i], c[i + 1]]); t += (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1); } return t + 'Z';
-  }).style('fill', ([g, c]) => { const at = g === 'O' ? (c[1] < 7.6 ? 'M' : 'L') : g; return all || at === LAND[isle] ? TINT[at] : TINT.O; }).style('stroke', '#081014').style('stroke-width', .6);
+  }).style('fill', ([g, c]) => { const at = partOf([g, c]); return all || at === LAND[isle] ? TINT[at] : TINT.O; }).style('stroke', '#081014').style('stroke-width', .6);
   const halo = (t, w) => t.style('paint-order', 'stroke').style('stroke', '#081014').style('stroke-width', w).style('stroke-linejoin', 'round').style('font-variant-numeric', 'tabular-nums');
-  const pts = [], pin = (p, head, rows) => pts.push({p, head, rows});
+  const pts = [], pin = (p, head, rows, name) => pts.push({p, head, rows, name}), spot = {};
+  let ring = null;
   // with a use picked, a place name that a circle would cover is left out
   const spots = use ? (rowsOf('permits') || []).filter((d) => ISLE[d.island_group] === isle).map((d) => proj([d.lon, d.lat])) : [];
   const clear = ([n, lon, lat, side]) => { const [x, y] = proj([lon, lat]), w = n.length * 6.5 * u, x0 = x - [0, w, w / 2][side]; return !spots.some(([p, q]) => p > x0 - 30 * u && p < x0 + w + 30 * u && Math.abs(q - y) < 34 * u); };
@@ -313,10 +449,11 @@ function buildMap(el) {
   } else {
     const mine = (d) => all || HOME(d) === isle, shown = dams.filter(mine), at = (d) => proj([d.lon, d.lat]);
     svg.append('g').selectAll('circle').data([...shown].sort((x, y) => (y.gap_m == null ? 0 : y.gap_m) - (x.gap_m == null ? 0 : x.gap_m))).join('circle').attr('cx', (d) => at(d)[0]).attr('cy', (d) => at(d)[1]).attr('r', (all ? 5 : 6) * u).style('fill', tone).style('stroke', '#081014').style('stroke-width', 1.4);
-    if (!all) halo(svg.append('g').selectAll('text').data(shown).join('text'), 3.5).attr('x', (d) => at(d)[0] + (BESIDE[d.dam] || [1])[0] * 10 * u).attr('y', (d) => at(d)[1] + ((BESIDE[d.dam] || [1, 0])[1] + 4) * u).attr('text-anchor', (d) => (BESIDE[d.dam] || [1])[0] > 0 ? 'start' : 'end')
+    if (!all) halo(svg.append('g').selectAll('text').data(shown).join('text'), 3.5).attr('x', (d) => at(d)[0] + (BESIDE[d.dam] || [1])[0] * 13 * u).attr('y', (d) => at(d)[1] + ((BESIDE[d.dam] || [1, 0])[1] + 4) * u).attr('text-anchor', (d) => (BESIDE[d.dam] || [1])[0] > 0 ? 'start' : 'end')
       .style('font-size', 12.5 * u + 'px').text((d) => d.dam + (d.gap_m == null ? '' : ' ' + signed(d.gap_m, f1) + ' m'));
     const say = (d) => f2(d.level_m) + ' m' + (d.gap_m == null ? '' : ' (' + signed(d.gap_m, f1) + ')');
-    shown.forEach((d) => { const near = shown.filter((q) => Math.hypot(at(q)[0] - at(d)[0], at(q)[1] - at(d)[1]) < (all ? 12 : 4) * u); pin(at(d), near.length > 1 ? 'Level, and against normal high' : d.dam, near.map((q) => [tone(q), near.length > 1 ? q.dam : 'Level', say(q)]).concat([[null, 'Read', day(d.date)]])); });
+    shown.forEach((d) => { const near = shown.filter((q) => Math.hypot(at(q)[0] - at(d)[0], at(q)[1] - at(d)[1]) < (all ? 12 : 4) * u); pin(at(d), near.length > 1 ? 'Level, and against normal high' : d.dam, near.map((q) => [tone(q), near.length > 1 ? q.dam : 'Level', say(q)]).concat([[null, 'Read', day(d.date)]]), d.dam); spot[d.dam] = at(d); });
+    ring = svg.append('circle').attr('r', 9.5 * u).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.6);
     if (isle === 'vis' || isle === 'min') {
       const serve = (rowsOf('islanduse') || []).filter((r) => SERVES[r.id] && ISLE[r.island_group] === isle), g = svg.append('g').selectAll('g').data(serve).join('g').attr('transform', (d) => `translate(${proj([SERVES[d.id][1], SERVES[d.id][2]])})`);
       g.append('rect').attr('x', -5 * u).attr('y', -5 * u).attr('width', 10 * u).attr('height', 10 * u).attr('rx', 1.5).style('fill', 'var(--flow)').style('stroke', '#081014').style('stroke-width', 1.4);
@@ -338,15 +475,30 @@ function buildMap(el) {
     const [x, y] = d3.pointer(e, svg.node()), f = el.clientWidth / W, far = (q) => Math.hypot(q.p[0] - x, q.p[1] - y), hit = d3.least(pts, far);
     if (!hit || far(hit) > 22) { tip.hide(); return; }
     tip.show(hit.p[0] * f, Math.min(hit.p[1] * f + 8, el.clientHeight - 110), hit.head, hit.rows);
-  }).on('pointerleave', () => tip.hide());
-  return {val};
+  }).on('pointerleave', (e) => tip.leave(e)).on('click', (e) => {
+    const [x, y] = d3.pointer(e, svg.node()), far = (q) => Math.hypot(q.p[0] - x, q.p[1] - y), hit = d3.least(pts, far);
+    if (!all && hit && far(hit) <= 22) { if (hit.name) pickDam(hit.name); return; }
+    // the island under the finger, or the nearest coast within reach
+    let part = e.target.classList.contains('land') ? partOf(d3.select(e.target).datum()) : null, best = 30;
+    if (!part) for (const [g, c] of window.PHGEO || []) for (let i = 0; i < c.length; i += 2) { const p = proj([c[i], c[i + 1]]), q = Math.hypot(p[0] - x, p[1] - y); if (q < best) { best = q; part = partOf([g, c]); } }
+    if (part && ISLAND[part] !== state.isle) pickIsle(ISLAND[part]);
+  });
+  const marks = svg.selectChildren().filter((d, i) => i > 0);
+  if (all) marks.style('pointer-events', 'none');
+  if (from && from !== isle && !still()) {
+    const p = proj(BOX[from][0]), q = proj(BOX[from][1]), mix = d3.interpolateArray([p[0], q[1], q[0] - p[0], p[1] - q[1]], [0, 0, W, H]);
+    svg.attr('viewBox', mix(0).join(' ')).transition().duration(560).ease(d3.easeCubicInOut).attrTween('viewBox', () => (t) => mix(t).join(' '));
+    marks.style('opacity', 0).transition().delay(400).duration(220).style('opacity', 1);
+  }
+  return {val, ring, spot};
 }
 LIVE.push('map');
 dash.draw('map', {
   mount: () => ({m: null, key: ''}),
   update(el, made) {
     const key = [el.clientWidth, state.isle, state.use, JSON.stringify(rowsOf('damnow') || []), JSON.stringify(rowsOf('islanduse') || []), (rowsOf('permits') || []).length].join('|');
-    if (!made.m || made.key !== key) { made.m = buildMap(el); made.key = key; }
+    if (!made.m || made.key !== key) { made.m = buildMap(el, made.isle); made.key = key; made.isle = state.isle; }
+    if (made.m.ring) { const d = state.isle === 'vis' ? null : dam(), p = d && made.m.spot[d.dam]; made.m.ring.style('display', p && state.isle !== 'all' ? null : 'none'); if (p) made.m.ring.attr('cx', p[0]).attr('cy', p[1]); }
     const row = cur(), v = V();
     if (made.m.val) made.m.val.text((d) => row ? v.f(row[groupKey(d.k)]) + v.short : '—');
   }
@@ -426,7 +578,7 @@ dash.draw('angatchart', (el) => {
   svg.append('g').selectAll('text').data(d3.utcMonth.every(3).range(new Date(Date.UTC(2026, 0, 1)), x.domain()[1])).join('text').attr('x', (d) => x(d)).attr('y', H - 6).attr('text-anchor', (d, i) => i ? 'middle' : 'start').text((d) => d3.utcFormat(d.getUTCFullYear() === 2026 ? '%b' : '%b %Y')(d));
   svg.append('rect').attr('width', W).attr('height', H).attr('fill', 'transparent')
     .on('pointerenter pointermove pointerdown', (e) => { const px = d3.pointer(e, el)[0], d = d3.least(rows, (r) => Math.abs(X(r) - px)); tip.show(X(d), Math.min(Y(d) + 10, H - 90), day(d.date), [[C.tap, d.kind === 'forecast' ? 'Forecast' : 'Level', f2(d.level_m) + ' m'], [null, 'Source:', d.source]]); })
-    .on('pointerleave', () => tip.hide());
+    .on('pointerleave', (e) => tip.leave(e));
 });
 
 dash.draw('lostbars', (el) => {
@@ -439,33 +591,34 @@ dash.draw('yearchart', (el) => {
   const rows = frame(el, 'years'); if (!rows) return;
   const W = el.clientWidth, H = 270, m = {t: 22, r: 2, b: 24, l: 32}, keys = ['power', 'direct', 'tap'];
   const x = d3.scaleBand(rows.map((d) => d.year), [m.l, W - m.r]).padding(.28), y = d3.scaleLinear([0, d3.max(rows, (d) => d.total)], [H - m.b, m.t]).nice(4);
-  const svg = svgIn(el, W, H, 'Water taken by year in billion cubic metres: ' + rows.map((d) => d.year + ' ' + f1(d.total)).join(', ')), tip = tipFor(el);
+  const svg = svgIn(el, W, H, 'Water taken by year in billion cubic metres: ' + rows.map((d) => d.year + ' ' + f1(d.total)).join(', ')), tip = tipFor(el), z = rows.find((d) => d.year === state.pick) || rows[rows.length - 1];
+  svg.append('rect').attr('class', 'band').attr('x', x(z.year) - x.step() * .14).attr('width', x.step()).attr('y', 0).attr('height', H - 1).attr('rx', 5).style('fill', 'var(--flow)').style('fill-opacity', .16);
   grid(svg, y, y.ticks(4), m.l, W - m.r, (d) => d);
   svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d) => x(d.year) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((d) => yy(W)(d.year));
   d3.stack().keys(keys)(rows).forEach((s, i) => {
     svg.append('g').selectAll('rect').data(s).join('rect').attr('x', (d) => x(d.data.year)).attr('width', x.bandwidth()).attr('y', (d) => y(d[1]) + (i < 2 ? 2 : 0))
       .attr('height', (d) => Math.max(1, y(d[0]) - y(d[1]) - (i < 2 ? 2 : 0))).attr('rx', i === 2 ? 1 : 0).style('fill', C[keys[i]]).style('opacity', (d) => d.data.estimated ? .5 : 1);
   });
-  const z = rows[rows.length - 1];
-  svg.append('text').attr('class', 'val').attr('x', Math.min(W - 18, x(z.year) + x.bandwidth() / 2)).attr('y', y(z.total) - 7).attr('text-anchor', 'middle').text(f1(z.total));
+  svg.append('text').attr('class', 'val').attr('x', Math.max(m.l + 16, Math.min(W - 18, x(z.year) + x.bandwidth() / 2))).attr('y', y(z.total) - 7).attr('text-anchor', 'middle').text(f1(z.total));
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (d) => x(d.year) - x.step() * .14).attr('width', x.step()).attr('height', H).attr('fill', 'transparent')
-    .on('pointerenter pointermove pointerdown', (e, d) => tip.show(d3.pointer(e, el)[0], m.t, d.year + (d.estimated ? ' estimate: ' : ': ') + f1(d.total) + ' billion m³', keys.map((k) => [C[k], N[k], f1(d[k])]).reverse())).on('pointerleave', () => tip.hide());
+    .on('pointerenter pointermove pointerdown', (e, d) => tip.show(d3.pointer(e, el)[0], m.t, d.year + (d.estimated ? ' estimate: ' : ': ') + f1(d.total) + ' billion m³', keys.map((k) => [C[k], N[k], f1(d[k])]).reverse())).on('pointerleave', (e) => tip.leave(e)).on('click', (e, d) => pickYear(d.year)).style('cursor', 'pointer');
 });
 
 dash.draw('stresschart', (el) => {
   const rows = frame(el, 'years'); if (!rows) return;
-  const W = el.clientWidth, H = 230, m = {t: 18, r: 20, b: 24, l: 38}, x = d3.scalePoint(rows.map((d) => d.year), [m.l + 8, W - m.r]), y = d3.scaleLinear([20, 35], [H - m.b, m.t]), z = rows[rows.length - 1];
+  const W = el.clientWidth, H = 230, m = {t: 18, r: 20, b: 24, l: 38}, x = d3.scalePoint(rows.map((d) => d.year), [m.l + 8, W - m.r]), y = d3.scaleLinear([20, 35], [H - m.b, m.t]), z = rows.find((d) => d.year === state.pick) || rows[rows.length - 1];
   const svg = svgIn(el, W, H, 'Water stress in percent: ' + rows.map((d) => d.year + ' ' + d.stress_pct).join(', ')), tip = tipFor(el);
+  svg.append('rect').attr('class', 'band').attr('x', x(z.year) - Math.min(18, x.step() / 2)).attr('width', Math.min(36, x.step())).attr('y', 0).attr('height', H - 1).attr('rx', 5).style('fill', 'var(--flow)').style('fill-opacity', .16);
   grid(svg, y, [20, 25, 30, 35], m.l, W - m.r + 8, (d) => d + '%');
   svg.append('line').attr('x1', m.l).attr('x2', W - m.r + 8).attr('y1', y(25)).attr('y2', y(25)).style('stroke', 'var(--cds-chart-reference)');
   svg.append('text').attr('x', W - m.r + 8).attr('y', y(25) + 16).attr('text-anchor', 'end').text('Low stress starts at 25%');
   [[rows.filter((d) => !d.estimated), null], [rows.slice(-2), '5 4']].forEach(([set, dots]) => svg.append('path').attr('d', d3.line().x((d) => x(d.year)).y((d) => y(d.stress_pct))(set)).style('fill', 'none').style('stroke', 'var(--flow)').style('stroke-width', 2).style('stroke-dasharray', dots));
   svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d) => x(d.year)).attr('y', H - 6).attr('text-anchor', 'middle').text((d) => yy(W)(d.year));
   svg.append('circle').attr('cx', x(z.year)).attr('cy', y(z.stress_pct)).attr('r', 4.5).style('fill', 'var(--color-panel)').style('stroke', 'var(--flow)').style('stroke-width', 2);
-  svg.append('text').attr('class', 'val').attr('x', x(z.year)).attr('y', y(z.stress_pct) - 11).attr('text-anchor', 'middle').text(f1(z.stress_pct) + '%');
+  svg.append('text').attr('class', 'val').attr('x', Math.max(m.l + 18, x(z.year))).attr('y', y(z.stress_pct) - 11).attr('text-anchor', 'middle').text(f1(z.stress_pct) + '%');
   svg.append('rect').attr('width', W).attr('height', H).attr('fill', 'transparent')
     .on('pointerenter pointermove pointerdown', (e) => { const px = d3.pointer(e, el)[0], d = d3.least(rows, (r) => Math.abs(x(r.year) - px)); tip.show(x(d.year), y(d.stress_pct) + 14, String(d.year), [[null, 'Water stress', f1(d.stress_pct) + '%'], [null, 'Withdrawn', f1(d.used) + ' billion m³, ' + d.used_is]]); })
-    .on('pointerleave', () => tip.hide());
+    .on('pointerleave', (e) => tip.leave(e)).on('click', (e) => { const px = d3.pointer(e, el)[0]; pickYear(d3.least(rows, (r) => Math.abs(x(r.year) - px)).year); }).style('cursor', 'pointer');
 });
 
 dash.draw('whochart', (el) => {
@@ -482,14 +635,15 @@ dash.draw('pipedchart', (el) => {
 });
 dash.draw('spendchart', (el) => {
   const rows = frame(el, 'years'); if (!rows) return;
-  const W = el.clientWidth, H = 230, m = {t: 24, r: 2, b: 24, l: 32}, z = rows[rows.length - 1], x = d3.scaleBand(rows.map((d) => d.year), [m.l, W - m.r]).padding(.28), y = d3.scaleLinear([0, d3.max(rows, (d) => d.spending_php_bn)], [H - m.b, m.t]).nice(4);
+  const W = el.clientWidth, H = 230, m = {t: 24, r: 2, b: 24, l: 32}, z = rows.find((d) => d.year === state.pick) || rows[rows.length - 1], x = d3.scaleBand(rows.map((d) => d.year), [m.l, W - m.r]).padding(.28), y = d3.scaleLinear([0, d3.max(rows, (d) => d.spending_php_bn)], [H - m.b, m.t]).nice(4);
   const svg = svgIn(el, W, H, 'Spending on water in billion pesos: ' + rows.map((d) => d.year + ' ' + d.spending_php_bn).join(', ')), tip = tipFor(el);
+  svg.append('rect').attr('class', 'band').attr('x', x(z.year) - x.step() * .14).attr('width', x.step()).attr('y', 0).attr('height', H - 1).attr('rx', 5).style('fill', 'var(--flow)').style('fill-opacity', .16);
   grid(svg, y, y.ticks(4), m.l, W - m.r, (d) => d);
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (d) => x(d.year)).attr('width', x.bandwidth()).attr('y', (d) => y(d.spending_php_bn)).attr('height', (d) => y(0) - y(d.spending_php_bn)).attr('rx', 2).style('fill', 'var(--flow)').style('opacity', (d) => d.estimated ? .5 : 1);
   svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d) => x(d.year) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((d) => yy(W)(d.year));
-  svg.append('text').attr('class', 'val').attr('x', Math.min(W - 18, x(z.year) + x.bandwidth() / 2)).attr('y', y(z.spending_php_bn) - 7).attr('text-anchor', 'middle').text(f1(z.spending_php_bn));
+  svg.append('text').attr('class', 'val').attr('x', Math.max(m.l + 16, Math.min(W - 18, x(z.year) + x.bandwidth() / 2))).attr('y', y(z.spending_php_bn) - 7).attr('text-anchor', 'middle').text(f1(z.spending_php_bn));
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (d) => x(d.year) - x.step() * .14).attr('width', x.step()).attr('height', H).attr('fill', 'transparent')
-    .on('pointerenter pointermove pointerdown', (e, d) => tip.show(d3.pointer(e, el)[0], m.t, d.year + (d.estimated ? ' estimate' : ''), [[null, 'Spent', '₱' + f1(d.spending_php_bn) + ' billion']])).on('pointerleave', () => tip.hide());
+    .on('pointerenter pointermove pointerdown', (e, d) => tip.show(d3.pointer(e, el)[0], m.t, d.year + (d.estimated ? ' estimate' : ''), [[null, 'Spent', '₱' + f1(d.spending_php_bn) + ' billion']])).on('pointerleave', (e) => tip.leave(e)).on('click', (e, d) => pickYear(d.year)).style('cursor', 'pointer');
 });
 
 // your own bill
@@ -508,6 +662,7 @@ dash.draw('b-scale', (el) => {
   svg.append('line').attr('x1', x(l)).attr('x2', x(l)).attr('y1', 28).attr('y2', 54).style('stroke', 'var(--color-fg)').style('stroke-width', 3).style('stroke-linecap', 'round');
   svg.append('text').attr('class', 'val').attr('x', Math.max(14, Math.min(W - 14, x(l)))).attr('y', 70).attr('text-anchor', 'middle').text('You');
 });
-each('#in-m3,#in-people', (i) => i.addEventListener('input', () => { dash.draw('b-litres'); dash.draw('b-scale'); }));
+const redo = () => { dash.draw('b-litres'); dash.draw('b-scale'); };
+for (const [a, b] of [['#in-m3', '#sl-m3'], ['#in-people', '#sl-people']]) for (const [from, to] of [[a, b], [b, a]]) each(from, (i) => i.addEventListener('input', () => { if (i.value !== '') each(to, (o) => { o.value = i.value; }); redo(); }));
 
 dash.start();
