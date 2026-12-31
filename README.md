@@ -12,6 +12,8 @@ Designed by Aldrich Fenix and assisted by Claude Code. This is an independent, n
 - **All water now** and **By year:** water taken by every user, from PSA's accounts for 2015 to 2025 and an estimate for 2026
 - Dam levels, planned water projects, and water permits by use
 
+Tap an island to zoom in, pick a dam, tick projects to add them up, or move the sliders to see what happens if the utilities lose less water. **Share this view** gives a link that opens on the same island, tab, year and dam.
+
 The "now" figures are not metered. They spread a daily or yearly estimate evenly through the day.
 
 ## How the 2026 estimate works
@@ -41,6 +43,7 @@ Then open http://localhost:8000. There is nothing to build or install.
 | `js/page.js` | Numbers, tables, map, charts and controls |
 | `js/dash.js` | Loads the data and fills in the page |
 | `js/geo.js` | Map outline |
+| `scripts/build_latest.py` | Checks new figures and writes `data/latest.json` |
 | `data/latest.json` | Dam levels and other figures that change often |
 | `data/*.json` | Everything else |
 
