@@ -1,0 +1,122 @@
+[
+ {
+  "project": "Kaliwa Dam (MWSS)",
+  "island_group": "Luzon",
+  "kind": "Dam",
+  "status": "building",
+  "ml_day": 600,
+  "when": "2030, 27% done",
+  "source": "Daily Tribune",
+  "url": "https://tribune.net.ph/2026/10/10/kaliwa-dam-eyes-2030-amid-funding-woes"
+ },
+ {
+  "project": "Kaysakat plant (Manila Water)",
+  "island_group": "Luzon",
+  "kind": "Upper Wawa Dam",
+  "status": "building",
+  "ml_day": 220,
+  "when": "Nearly done",
+  "source": "Daily Tribune",
+  "url": "https://tribune.net.ph/2026/12/26/nwrb-downplays-el-ni%C3%B1o-shortage-fears"
+ },
+ {
+  "project": "East Bay Phase 2 (Manila Water)",
+  "island_group": "Luzon",
+  "kind": "Laguna Lake",
+  "status": "building",
+  "ml_day": 200,
+  "when": "Nearly done",
+  "source": "Manila Bulletin",
+  "url": "https://mb.com.ph/2026/10/14/maynilad-cuts-angat-dam-reliance-as-manila-prepares-for-prolonged-dry-spells"
+ },
+ {
+  "project": "Pasay New Water (Maynilad)",
+  "island_group": "Luzon",
+  "kind": "Recycled water",
+  "status": "building",
+  "ml_day": 12,
+  "when": "Due in 2026",
+  "source": "Daily Tribune",
+  "url": "https://tribune.net.ph/2026/07/01/maynilad-boosts-el-ni%C3%B1o-readiness-as-angat-dam-levels-fall"
+ },
+ {
+  "project": "Iloilo desalination plant",
+  "island_group": "Visayas",
+  "kind": "Seawater",
+  "status": "building",
+  "ml_day": 66.5,
+  "when": "Part by Dec 2027",
+  "source": "Daily Guardian",
+  "url": "https://www.dailyguardian.com.ph/blog/iloilo-desalination-plant-eyes-partial-energization-by-december-2027"
+ },
+ {
+  "project": "Bulk supply for seven Cebu towns",
+  "island_group": "Visayas",
+  "kind": "Source not stated",
+  "status": "building",
+  "ml_day": 28.2,
+  "when": "No firm date",
+  "source": "Proud Bisaya Bai",
+  "url": "https://proudbisayabai.ph/story/2026/04/30/cebu-faces-major-water-shortfall-expands-bulk-water-projects.html"
+ },
+ {
+  "project": "Rest of the Cordova desalination plant",
+  "island_group": "Visayas",
+  "kind": "Seawater",
+  "status": "building",
+  "ml_day": 15,
+  "when": "Next 5 in Jan 2027",
+  "source": "SunStar Cebu",
+  "url": "https://www.sunstar.com.ph/cebu/pipeline-works-delay-mainland-cebus-access-to-cordova-desalinated-water"
+ },
+ {
+  "project": "Kanan-Agos project (MWSS)",
+  "island_group": "Luzon",
+  "kind": "River",
+  "status": "proposed",
+  "ml_day": 3800,
+  "when": "No date found",
+  "source": "Philippine Star, 2023",
+  "url": "https://www.philstar.com/business/2023/06/05/2271452/mwss-plans-implement-p12-billion-new-water-source-project"
+ },
+ {
+  "project": "New Cagayan de Oro bulk water",
+  "island_group": "Mindanao",
+  "kind": "River",
+  "status": "proposed",
+  "ml_day": 200,
+  "when": "No date found",
+  "source": "Metro CDO Dev, 2025",
+  "url": "https://metrocdodev.com/2025/09/12/project-watch-new-200-mld-cdo-bulk-water-supply-project/"
+ },
+ {
+  "project": "Mambaling desalination, Cebu City",
+  "island_group": "Visayas",
+  "kind": "Seawater",
+  "status": "proposed",
+  "ml_day": 10,
+  "when": "No date found",
+  "source": "Cebu Daily News",
+  "url": "https://cebudailynews.inquirer.net/786626/el-nino-mcwd-taps-alternative-sources-to-address-projected-water-shortfall"
+ },
+ {
+  "project": "More bulk water from Carmen, Cebu",
+  "island_group": "Visayas",
+  "kind": "River",
+  "status": "proposed",
+  "ml_day": 7.5,
+  "when": "Aimed at Dec 2026",
+  "source": "Cebu Daily News",
+  "url": "https://cebudailynews.inquirer.net/786626/el-nino-mcwd-taps-alternative-sources-to-address-projected-water-shortfall"
+ },
+ {
+  "project": "Four smaller Metro Cebu sources",
+  "island_group": "Visayas",
+  "kind": "Mixed",
+  "status": "proposed",
+  "ml_day": 11.5,
+  "when": "No date found",
+  "source": "Cebu Daily News",
+  "url": "https://cebudailynews.inquirer.net/786626/el-nino-mcwd-taps-alternative-sources-to-address-projected-water-shortfall"
+ }
+]

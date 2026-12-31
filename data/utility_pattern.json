@@ -1,0 +1,74 @@
+[
+ {
+  "utility_id": "maynilad",
+  "cutoff": "09-30",
+  "past_year": 2025,
+  "past_to_date_mcm": 411.9,
+  "past_full_mcm": 550.8,
+  "source": "Maynilad analyst briefings, January and March 2026",
+  "url": "https://www.mayniladwater.com.ph/wp-content/uploads/2026/04/MYNLD-Management-Analyst-Sessions-March-2026.pdf"
+ },
+ {
+  "utility_id": "manila-water-east",
+  "cutoff": "09-30",
+  "past_year": 2024,
+  "past_to_date_mcm": 396.1,
+  "past_full_mcm": 523.7,
+  "source": "Manila Water filings for 2024",
+  "url": "https://mediafiles.manilawater.com/public/pages/67163ef88221b2fb530d6f14/documents/nai512tz88yzxs8emwujfhlh1h7nzzzx.pdf"
+ },
+ {
+  "utility_id": "laguna-water",
+  "cutoff": "06-30",
+  "past_year": 2024,
+  "past_to_date_mcm": 22.6,
+  "past_full_mcm": 44.8,
+  "source": "Manila Water filings for 2024",
+  "url": "https://mediafiles.manilawater.com/public/pages/67163ef88221b2fb530d6f14/documents/nai512tz88yzxs8emwujfhlh1h7nzzzx.pdf"
+ },
+ {
+  "utility_id": "laguna-water",
+  "cutoff": "09-30",
+  "past_year": 2024,
+  "past_to_date_mcm": 33.9,
+  "past_full_mcm": 44.8,
+  "source": "Manila Water filings for 2024",
+  "url": "https://mediafiles.manilawater.com/public/pages/67163ef88221b2fb530d6f14/documents/nai512tz88yzxs8emwujfhlh1h7nzzzx.pdf"
+ },
+ {
+  "utility_id": "clark-water",
+  "cutoff": "06-30",
+  "past_year": 2024,
+  "past_to_date_mcm": 6.8,
+  "past_full_mcm": 13.6,
+  "source": "Manila Water filings for 2024",
+  "url": "https://mediafiles.manilawater.com/public/pages/67163ef88221b2fb530d6f14/documents/nai512tz88yzxs8emwujfhlh1h7nzzzx.pdf"
+ },
+ {
+  "utility_id": "clark-water",
+  "cutoff": "09-30",
+  "past_year": 2024,
+  "past_to_date_mcm": 10.3,
+  "past_full_mcm": 13.6,
+  "source": "Manila Water filings for 2024",
+  "url": "https://mediafiles.manilawater.com/public/pages/67163ef88221b2fb530d6f14/documents/nai512tz88yzxs8emwujfhlh1h7nzzzx.pdf"
+ },
+ {
+  "utility_id": "boracay-water",
+  "cutoff": "06-30",
+  "past_year": 2024,
+  "past_to_date_mcm": 1.8,
+  "past_full_mcm": 3.5,
+  "source": "Manila Water filings for 2024",
+  "url": "https://mediafiles.manilawater.com/public/pages/67163ef88221b2fb530d6f14/documents/nai512tz88yzxs8emwujfhlh1h7nzzzx.pdf"
+ },
+ {
+  "utility_id": "boracay-water",
+  "cutoff": "09-30",
+  "past_year": 2024,
+  "past_to_date_mcm": 2.7,
+  "past_full_mcm": 3.5,
+  "source": "Manila Water filings for 2024",
+  "url": "https://mediafiles.manilawater.com/public/pages/67163ef88221b2fb530d6f14/documents/nai512tz88yzxs8emwujfhlh1h7nzzzx.pdf"
+ }
+]

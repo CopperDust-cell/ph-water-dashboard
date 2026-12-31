@@ -1,0 +1,101 @@
+[
+ {
+  "year": 2015,
+  "total_bcm": 200.77,
+  "own_use_bcm": 198.25,
+  "piped_bcm": 2.52,
+  "withdrawals_bcm": null,
+  "stress_pct": 26.2,
+  "spending_php_bn": 101.3
+ },
+ {
+  "year": 2016,
+  "total_bcm": 201.51,
+  "own_use_bcm": 198.82,
+  "piped_bcm": 2.69,
+  "withdrawals_bcm": null,
+  "stress_pct": 26.4,
+  "spending_php_bn": 107.92
+ },
+ {
+  "year": 2017,
+  "total_bcm": 212.18,
+  "own_use_bcm": 209.29,
+  "piped_bcm": 2.89,
+  "withdrawals_bcm": null,
+  "stress_pct": 28.1,
+  "spending_php_bn": 112.58
+ },
+ {
+  "year": 2018,
+  "total_bcm": 214.67,
+  "own_use_bcm": 211.6,
+  "piped_bcm": 3.07,
+  "withdrawals_bcm": null,
+  "stress_pct": 28.2,
+  "spending_php_bn": 122.97
+ },
+ {
+  "year": 2019,
+  "total_bcm": 216.98,
+  "own_use_bcm": 213.79,
+  "piped_bcm": 3.19,
+  "withdrawals_bcm": null,
+  "stress_pct": 26.3,
+  "spending_php_bn": 134.51
+ },
+ {
+  "year": 2020,
+  "total_bcm": 218.58,
+  "own_use_bcm": 215.21,
+  "piped_bcm": 3.38,
+  "withdrawals_bcm": null,
+  "stress_pct": 26.7,
+  "spending_php_bn": 140.57
+ },
+ {
+  "year": 2021,
+  "total_bcm": 221.34,
+  "own_use_bcm": 217.83,
+  "piped_bcm": 3.51,
+  "withdrawals_bcm": null,
+  "stress_pct": 27.2,
+  "spending_php_bn": 143.86
+ },
+ {
+  "year": 2022,
+  "total_bcm": 226.03,
+  "own_use_bcm": 222.31,
+  "piped_bcm": 3.72,
+  "withdrawals_bcm": null,
+  "stress_pct": 27.8,
+  "spending_php_bn": 152.2
+ },
+ {
+  "year": 2023,
+  "total_bcm": 226.33,
+  "own_use_bcm": 222.19,
+  "piped_bcm": 4.14,
+  "withdrawals_bcm": 91.2,
+  "stress_pct": 27.9,
+  "spending_php_bn": 178.15
+ },
+ {
+  "year": 2024,
+  "total_bcm": 227.37,
+  "own_use_bcm": 223.04,
+  "piped_bcm": 4.33,
+  "withdrawals_bcm": 93.08,
+  "stress_pct": 28.5,
+  "spending_php_bn": 203.65
+ },
+ {
+  "year": 2025,
+  "total_bcm": 247.01,
+  "own_use_bcm": 242.08,
+  "piped_bcm": 4.93,
+  "withdrawals_bcm": 101.61,
+  "stress_pct": 31.1,
+  "spending_php_bn": 221.68
+ }
+]

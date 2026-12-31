@@ -1,0 +1,123 @@
+[
+ {
+  "dam": "Angat",
+  "date": "2026-12-30",
+  "level_m": 214.2,
+  "change_24h_m": 0.0,
+  "normal_high_m": 212.0,
+  "lat": 14.91,
+  "lon": 121.17,
+  "source": "PAGASA",
+  "url": "https://pagasa.dost.gov.ph/flood"
+ },
+ {
+  "dam": "Ipo",
+  "date": "2026-12-30",
+  "level_m": 100.84,
+  "change_24h_m": 0.02,
+  "normal_high_m": 101.1,
+  "lat": 14.875,
+  "lon": 121.145,
+  "source": "PAGASA",
+  "url": "https://pagasa.dost.gov.ph/flood"
+ },
+ {
+  "dam": "La Mesa",
+  "date": "2026-12-30",
+  "level_m": 79.78,
+  "change_24h_m": 0.0,
+  "normal_high_m": 80.15,
+  "lat": 14.713,
+  "lon": 121.073,
+  "source": "PAGASA",
+  "url": "https://pagasa.dost.gov.ph/flood"
+ },
+ {
+  "dam": "Ambuklao",
+  "date": "2026-12-30",
+  "level_m": 748.8,
+  "change_24h_m": 0.16,
+  "normal_high_m": 752.0,
+  "lat": 16.46,
+  "lon": 120.745,
+  "source": "PAGASA",
+  "url": "https://pagasa.dost.gov.ph/flood"
+ },
+ {
+  "dam": "Binga",
+  "date": "2026-12-30",
+  "level_m": 570.1,
+  "change_24h_m": 0.25,
+  "normal_high_m": 575.0,
+  "lat": 16.395,
+  "lon": 120.729,
+  "source": "PAGASA",
+  "url": "https://pagasa.dost.gov.ph/flood"
+ },
+ {
+  "dam": "San Roque",
+  "date": "2026-12-30",
+  "level_m": 269.45,
+  "change_24h_m": -0.35,
+  "normal_high_m": 280.0,
+  "lat": 16.147,
+  "lon": 120.685,
+  "source": "PAGASA",
+  "url": "https://pagasa.dost.gov.ph/flood"
+ },
+ {
+  "dam": "Pantabangan",
+  "date": "2026-12-30",
+  "level_m": 208.68,
+  "change_24h_m": -0.2,
+  "normal_high_m": 221.0,
+  "lat": 15.81,
+  "lon": 121.107,
+  "source": "PAGASA",
+  "url": "https://pagasa.dost.gov.ph/flood"
+ },
+ {
+  "dam": "Magat",
+  "date": "2026-12-30",
+  "level_m": 182.12,
+  "change_24h_m": -0.15,
+  "normal_high_m": 193.0,
+  "lat": 16.825,
+  "lon": 121.453,
+  "source": "PAGASA",
+  "url": "https://pagasa.dost.gov.ph/flood"
+ },
+ {
+  "dam": "Caliraya",
+  "date": "2026-12-30",
+  "level_m": 286.21,
+  "change_24h_m": -0.47,
+  "normal_high_m": null,
+  "lat": 14.29,
+  "lon": 121.5,
+  "source": "PAGASA",
+  "url": "https://pagasa.dost.gov.ph/flood"
+ },
+ {
+  "dam": "Lake Lanao",
+  "date": "2026-09-01",
+  "level_m": 700.7,
+  "change_24h_m": null,
+  "normal_high_m": null,
+  "lat": 7.88,
+  "lon": 124.25,
+  "source": "Inquirer, citing the National Power Corporation",
+  "url": "https://newsinfo.inquirer.net/2296995/water-levels-in-lanao-del-surs-lake-bukidnons-pulangi-dam-recede"
+ },
+ {
+  "dam": "Pulangi",
+  "date": "2026-09-01",
+  "level_m": 283.9,
+  "change_24h_m": null,
+  "normal_high_m": 285,
+  "lat": 7.79,
+  "lon": 125.02,
+  "source": "Inquirer, citing the National Power Corporation",
+  "url": "https://newsinfo.inquirer.net/2296995/water-levels-in-lanao-del-surs-lake-bukidnons-pulangi-dam-recede"
+ }
+]

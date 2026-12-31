@@ -1,0 +1,161 @@
+{
+ "dams_new": [
+  {
+   "id": "ambuklao",
+   "added_at": "2026-12-31T00:36:11Z",
+   "change_24h_m": 0,
+   "dam": "Ambuklao",
+   "date": "2026-12-31",
+   "level_m": 748.8,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "angat",
+   "added_at": "2026-12-31T00:36:11Z",
+   "change_24h_m": -0.07,
+   "dam": "Angat",
+   "date": "2026-12-31",
+   "level_m": 214.13,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "binga",
+   "added_at": "2026-12-31T00:36:11Z",
+   "change_24h_m": -0.09,
+   "dam": "Binga",
+   "date": "2026-12-31",
+   "level_m": 570.01,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "caliraya",
+   "added_at": "2026-12-31T00:36:11Z",
+   "change_24h_m": -0.06,
+   "dam": "Caliraya",
+   "date": "2026-12-31",
+   "level_m": 286.15,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "ipo",
+   "added_at": "2026-12-31T00:36:11Z",
+   "change_24h_m": -0.01,
+   "dam": "Ipo",
+   "date": "2026-12-31",
+   "level_m": 100.83,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "la-mesa",
+   "added_at": "2026-12-31T00:36:11Z",
+   "change_24h_m": 0,
+   "dam": "La Mesa",
+   "date": "2026-12-31",
+   "level_m": 79.78,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "magat",
+   "added_at": "2026-12-31T00:36:11Z",
+   "change_24h_m": -0.25,
+   "dam": "Magat",
+   "date": "2026-12-31",
+   "level_m": 181.87,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "pantabangan",
+   "added_at": "2026-12-31T00:36:11Z",
+   "change_24h_m": -0.16,
+   "dam": "Pantabangan",
+   "date": "2026-12-31",
+   "level_m": 208.52,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "san-roque",
+   "added_at": "2026-12-31T00:36:11Z",
+   "change_24h_m": -0.29,
+   "dam": "San Roque",
+   "date": "2026-12-31",
+   "level_m": 269.16,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  }
+ ],
+ "angat_daily": [
+  {
+   "id": "2026-12-29",
+   "date": "2026-12-29",
+   "level_m": 214.2,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "2026-12-30",
+   "date": "2026-12-30",
+   "level_m": 214.2,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  },
+  {
+   "id": "2026-12-31",
+   "date": "2026-12-31",
+   "level_m": 214.13,
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/flood"
+  }
+ ],
+ "forecast_new": [],
+ "utility_new": [
+  {
+   "id": "boracay-water-2026-06-30",
+   "added_at": "2026-12-30T09:35:39Z",
+   "asof": "2026-06-30",
+   "billed_mcm": 1.9,
+   "days": 181,
+   "period": "Jan–Jun 2026",
+   "source": "Manila Water, SEC Form 17-Q for June 30, 2026",
+   "url": "https://mediafiles.manilawater.com/documents/bbe943aff21654c6/msd3gw0bgajocpaexisbphqd6xzsiahg.pdf",
+   "utility_id": "boracay-water"
+  },
+  {
+   "id": "clark-water-2026-06-30",
+   "added_at": "2026-12-30T09:35:39Z",
+   "asof": "2026-06-30",
+   "billed_mcm": 7.4,
+   "days": 181,
+   "period": "Jan–Jun 2026",
+   "source": "Manila Water, SEC Form 17-Q for June 30, 2026",
+   "url": "https://mediafiles.manilawater.com/documents/bbe943aff21654c6/msd3gw0bgajocpaexisbphqd6xzsiahg.pdf",
+   "utility_id": "clark-water"
+  },
+  {
+   "id": "laguna-water-2026-06-30",
+   "added_at": "2026-12-30T09:35:39Z",
+   "asof": "2026-06-30",
+   "billed_mcm": 22.2,
+   "days": 181,
+   "period": "Jan–Jun 2026",
+   "source": "Manila Water, SEC Form 17-Q for June 30, 2026",
+   "url": "https://mediafiles.manilawater.com/documents/bbe943aff21654c6/msd3gw0bgajocpaexisbphqd6xzsiahg.pdf",
+   "utility_id": "laguna-water"
+  }
+ ],
+ "allocation_new": [],
+ "lastcheck": [
+  {
+   "id": "latest",
+   "checked_at": "2026-12-31T00:36:11Z",
+   "found": "Added PAGASA’s 31 December 2026 dam levels for all nine dams."
+  }
+ ]
+}

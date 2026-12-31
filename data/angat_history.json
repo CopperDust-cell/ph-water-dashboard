@@ -1,0 +1,107 @@
+[
+ {
+  "date": "2026-01-19",
+  "level_m": 210.29,
+  "kind": "reading",
+  "source": "Inquirer",
+  "url": "https://newsinfo.inquirer.net/2229173/lack-of-rains-heat-index-lower-angat-dam-water-level"
+ },
+ {
+  "date": "2026-03-22",
+  "level_m": 200.14,
+  "kind": "reading",
+  "source": "Inquirer",
+  "url": "https://newsinfo.inquirer.net/2229173/lack-of-rains-heat-index-lower-angat-dam-water-level"
+ },
+ {
+  "date": "2026-03-25",
+  "level_m": 199.26,
+  "kind": "reading",
+  "source": "Daily Tribune",
+  "url": "https://tribune.net.ph/2026/03/25/pagasa-angat-dam-water-supply-remains-sufficient-despite-drop"
+ },
+ {
+  "date": "2026-04-17",
+  "level_m": 190.17,
+  "kind": "reading",
+  "source": "Inquirer",
+  "url": "https://newsinfo.inquirer.net/2229173/lack-of-rains-heat-index-lower-angat-dam-water-level"
+ },
+ {
+  "date": "2026-05-10",
+  "level_m": 180.15,
+  "kind": "reading",
+  "source": "Inquirer",
+  "url": "https://newsinfo.inquirer.net/2229173/lack-of-rains-heat-index-lower-angat-dam-water-level"
+ },
+ {
+  "date": "2026-05-20",
+  "level_m": 177.05,
+  "kind": "reading",
+  "source": "Philippine Star",
+  "url": "https://www.philstar.com/headlines/2026/05/21/2529433/8-dams-below-normal-6-more-critical-levels"
+ },
+ {
+  "date": "2026-06-25",
+  "level_m": 162.9,
+  "kind": "reading",
+  "source": "GMA News",
+  "url": "https://www.gmanetwork.com/news/weather/content/993051/explainer-what-happens-when-angat-dam-hits-critical-level/story/"
+ },
+ {
+  "date": "2026-07-01",
+  "level_m": 159.9,
+  "kind": "reading",
+  "source": "Inquirer",
+  "url": "https://newsinfo.inquirer.net/2255866/angat-dam-continues-to-drop-below-160-meter-critical-water-level"
+ },
+ {
+  "date": "2026-07-22",
+  "level_m": 152.12,
+  "kind": "reading",
+  "source": "PH-Source, citing Manila Bulletin",
+  "url": "https://ph-source.com/en/energy/%E6%B0%B4%E3%81%A8%E4%B8%8A%E4%B8%8B%E6%B0%B4%E9%81%93/"
+ },
+ {
+  "date": "2026-07-26",
+  "level_m": 150.55,
+  "kind": "reading",
+  "source": "Khaleej Times",
+  "url": "https://www.khaleejtimes.com/world/asia/philippines-manila-water-supply-shortage-el-nino"
+ },
+ {
+  "date": "2026-07-30",
+  "level_m": 154.56,
+  "kind": "reading",
+  "source": "Philippine Star",
+  "url": "https://www.philstar.com/metro/2026/07/31/2545892/angat-water-level-37-meters"
+ },
+ {
+  "date": "2026-08-24",
+  "level_m": 191.77,
+  "kind": "reading",
+  "source": "PH-Source, citing PAGASA",
+  "url": "https://ph-source.com/en/energy/%E6%B0%B4%E3%81%A8%E4%B8%8A%E4%B8%8B%E6%B0%B4%E9%81%93/"
+ },
+ {
+  "date": "2026-10-04",
+  "level_m": 208.49,
+  "kind": "reading",
+  "source": "The National Policy",
+  "url": "https://thenationalpolicy.com/da-el-nino-could-cut-palay-yield-by-700000-tons/"
+ },
+ {
+  "date": "2026-12-22",
+  "level_m": 214.01,
+  "kind": "reading",
+  "source": "Daily Tribune",
+  "url": "https://tribune.net.ph/2026/12/26/nwrb-downplays-el-ni%C3%B1o-shortage-fears"
+ },
+ {
+  "date": "2027-01-31",
+  "level_m": 202.74,
+  "kind": "forecast",
+  "source": "PAGASA, in the Daily Tribune",
+  "url": "https://tribune.net.ph/2026/12/26/nwrb-downplays-el-ni%C3%B1o-shortage-fears"
+ }
+]

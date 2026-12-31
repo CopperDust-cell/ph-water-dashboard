@@ -1,2 +1,61 @@
-# ph-water-dashboard
-A webpage designed to track an estimated water consumption of the entire Philippines from Luzon to Mindanao. Data for each island group is also available. 
+# Philippine Water
+
+A webpage designed to track an estimated water consumption of the entire Philippines from Luzon to Mindanao. Data for each island group is also available.
+
+**Live page:** https://copperdust-cell.github.io/ph-water-dashboard/
+
+Designed by Aldrich Fenix and assisted by Claude Code. This is an independent, noncommercial project. It is not a publication of PSA, PAGASA, NWRB, MWSS, the World Bank or any water utility.
+
+## What it shows
+
+- **Tap water now:** an estimate of what customers of the main utilities have used so far today
+- **All water now** and **By year:** water taken by every user, from PSA's accounts for 2015 to 2025 and an estimate for 2026
+- Dam levels, planned water projects, and water permits by use
+
+The "now" figures are not metered. They spread a daily or yearly estimate evenly through the day.
+
+## How the 2026 estimate works
+
+Each national figure takes PSA's 2025 number and adds its median yearly growth since 2015. The page tests the same method on 2019 to 2025 and shows how far off it was.
+
+Utility totals add what was billed so far in 2026 to what is usually billed in the rest of the year. The island split of all water follows an older permit table, so it is rough.
+
+The calculations are in [`js/calc.js`](js/calc.js).
+
+## Run it on your computer
+
+The page loads its data files, so it needs a small web server:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. There is nothing to build or install.
+
+## Files
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `css/style.css` | The page and its styling |
+| `js/calc.js` | Every figure the page works out |
+| `js/page.js` | Numbers, tables, map, charts and controls |
+| `js/dash.js` | Loads the data and fills in the page |
+| `js/geo.js` | Map outline |
+| `data/latest.json` | Dam levels and other figures that change often |
+| `data/*.json` | Everything else |
+
+## Update the figures
+
+Edit `data/latest.json`. For a new dam level, change that dam's entry in `dams_new`. For Angat, also add a line to `angat_daily` so the chart keeps its history:
+
+```json
+{"id": "2026-12-31", "date": "2026-12-31", "level_m": 214.13, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood"}
+```
+
+Then set `checked_at` in `lastcheck` to the time you checked.
+
+## License
+
+The code is under the [MIT license](LICENSE), © 2026 Aldrich Fenix.
+
+**The data is not covered by the MIT license.** Each source keeps its own terms, and the World Bank table allows noncommercial use only. See [DATA-SOURCES.md](DATA-SOURCES.md) before you reuse anything in `data/`.

@@ -1,0 +1,14 @@
+[
+ {
+  "utility": "Maynilad",
+  "zone": "West Metro Manila, Cavite",
+  "billed_mcm": 423.3,
+  "lost_pct": 30.7
+ },
+ {
+  "utility": "Manila Water",
+  "zone": "East Metro Manila, Rizal",
+  "billed_mcm": 395.2,
+  "lost_pct": 13.55
+ }
+]
