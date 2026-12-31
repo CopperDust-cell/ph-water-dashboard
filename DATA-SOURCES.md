@@ -29,7 +29,25 @@ The MIT license in this repository covers the code only. The files in `data/` ke
 - **Sources:** company filings, water district reports and news stories. Most rows carry their own `source` and `url`. For the two files that don't, see [Maynilad](https://www.mayniladwater.com.ph/maynilad-reports-operating-and-financial-results-for-first-nine-months-of-2026/), [Manila Water](https://tribune.net.ph/2026/11/10/manila-water-profit-slips-5-to-p12b) and the [Inquirer on lost water](https://newsinfo.inquirer.net/2358497/half-of-water-distributed-in-ph-lost-or-unbilled-data-show).
 - **Terms:** no open license found. Only figures were taken, not text or images.
 
+## Which utility supplies which town
+
+- **File:** the `TOWN` list in `js/explore.js`
+- **Sources:** the government's [NCR databook, 2021](https://depdev.gov.ph/wp-content/uploads/2021/09/16-NCR-Databook-and-Roadmap_4June2021.pdf) for Maynilad and Manila Water, [MCWD](https://www.mcwd.gov.ph/?p=6907) for Metro Cebu, and [Laguna Water](https://lagunawater.com.ph/about-us)
+- **Changes:** shortened to one line for each city or town. Some homes there may have other suppliers.
+
+## Rain forecast
+
+- **Source:** [Open-Meteo](https://open-meteo.com/), loaded by each visitor's browser. Nothing is stored in this repository.
+- **Terms:** data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The free service is for [noncommercial use only](https://open-meteo.com/en/terms), with fewer than 10,000 requests a day.
+- **Changes:** daily rain is added up over seven days.
+
+## Look and lettering
+
+- **Design and weave patterns:** from the [Philippine Grid dashboard](https://github.com/CopperDust-cell/ph-grid-dashboard), by the same author
+- **Sign lettering:** [Lilita One](https://www.npmjs.com/package/@fontsource/lilita-one), SIL Open Font License 1.1, loaded from jsDelivr
+
 ## Map and guidance
 
+- **Project, utility and dam positions:** approximate, placed for this page
 - **Map outline:** [Natural Earth](https://www.naturalearthdata.com/), public domain, simplified
 - **Daily water needs in `refs.json`:** [UN human rights guidance](https://sr-watersanitation.ohchr.org/en/rightstowater_5.html)

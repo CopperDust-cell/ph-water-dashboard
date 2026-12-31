@@ -10,9 +10,13 @@ Designed by Aldrich Fenix and assisted by Claude Code. This is an independent, n
 
 - **Tap water now:** an estimate of what customers of the main utilities have used so far today
 - **All water now** and **By year:** water taken by every user, from PSA's accounts for 2015 to 2025 and an estimate for 2026
-- Dam levels, planned water projects, and water permits by use
+- **A map** with four layers: dam levels, utilities, planned projects and water permits. Search for a town to see which utility supplies it.
+- **Dam levels** in a tank, the Angat Dam chart, and the rain expected at each dam over the next seven days
+- **More details:** who supplies the water, new projects, permits, the years in charts, and how good the 2026 estimate is
 
-Tap an island to zoom in, pick a dam, tick projects to add them up, or move the sliders to see what happens if the utilities lose less water. **Share this view** gives a link that opens on the same island, tab, year and dam.
+A sign near the top says how full Angat Dam is, in Filipino and English. Words with a dotted line explain themselves when tapped, and **Ask about this page** looks up answers in the page's own data. It isn't AI, and questions stay in the browser. **Share** gives a link that opens on the same island, tab, year and dam.
+
+The design matches its sister page, the [Philippine Grid dashboard](https://github.com/CopperDust-cell/ph-grid-dashboard).
 
 The "now" figures are not metered. They spread a daily or yearly estimate evenly through the day.
 
@@ -39,10 +43,17 @@ Then open http://localhost:8000. There is nothing to build or install.
 | Path | What it holds |
 |---|---|
 | `index.html`, `css/style.css` | The page and its styling |
-| `js/calc.js` | Every figure the page works out |
-| `js/page.js` | Numbers, tables, map, charts and controls |
 | `js/dash.js` | Loads the data and fills in the page |
-| `js/geo.js` | Map outline |
+| `js/calc.js` | Every figure the page works out |
+| `js/page.js` | Numbers, tables and controls |
+| `js/charts.js` | The charts and the dam tank |
+| `js/map.js`, `js/geo.js` | The map and its outline |
+| `js/explore.js` | Search, the details card, map filters and the section bar |
+| `js/wall.js` | Headline figures, the tabbed panel and the short notes |
+| `js/friendly.js` | The plain answer, word explanations, help and larger text |
+| `js/kultura.js` | The greeting, the Filipino answer and the weave patterns |
+| `js/rain.js` | The rain forecast |
+| `js/chat.js` | "Ask about this page" |
 | `scripts/build_latest.py` | Checks new figures and writes `data/latest.json` |
 | `data/latest.json` | Dam levels and other figures that change often |
 | `data/*.json` | Everything else |
