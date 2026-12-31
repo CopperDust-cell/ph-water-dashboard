@@ -2,37 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Philippine Water: use, supply and dam levels</title>
 <meta name="description" content="Tap water, all water and dam levels in Luzon, Visayas and Mindanao, with a 2026 estimate. An independent, free page built from PSA, PAGASA, World Bank and utility figures.">
 <meta name="author" content="Aldrich Fenix">
-<meta name="theme-color" content="#0a1216">
+<meta name="theme-color" content="#082c35">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Philippine Water">
-<meta property="og:description" content="Tap water, all water and dam levels in Luzon, Visayas and Mindanao, with a 2026 estimate. An independent, free page built from PSA, PAGASA, World Bank and utility figures.">
+<meta property="og:description" content="Tap water, all water and dam levels in Luzon, Visayas and Mindanao, with a 2026 estimate.">
 <meta property="og:url" content="https://copperdust-cell.github.io/ph-water-dashboard/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c5 7 9 11.500 9 16.500a9 9 0 0 1-18 0C7 14.500 11 10 16 3z' fill='%238fd3ea'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css">
-<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous" onerror="document.getElementById('load-msg').hidden=false"></script>
-<script defer src="js/geo.js"></script>
-<script type="module" src="js/page.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c5 7 9 11.500 9 16.500a9 9 0 0 1-18 0C7 14.500 11 10 16 3z' fill='%238fe3f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=20261231c">
 </head>
 <body>
-<p class="load-msg" id="load-msg" role="status" hidden>Part of this page didn’t load. Check your connection, then refresh.</p>
+<p id="load-msg" role="status" hidden>Part of this page didn’t load. Check your connection, then refresh.</p>
 <noscript><p class="load-msg">This page needs JavaScript to show its figures.</p></noscript>
-<main>
+<a class="skip" href="#now">Skip to the main numbers</a>
 <div class="pg">
+  <nav class="wl-bar" id="bar" aria-label="Sections of this page" hidden>
+    <select id="bar-isle" data-draw="bar-isle" aria-label="Island group"><option value="all">All</option><option value="luz">Luzon</option><option value="vis">Visayas</option><option value="min">Mindanao</option></select>
+    <div class="wl-bar-chips" id="bar-chips"></div>
+  </nav>
   <header class="wl-top" id="top">
+    <h1 class="wl-h1"><svg class="parol" id="parol" viewBox="0 0 40 46" width="34" height="39" aria-hidden="true" hidden><circle cx="20" cy="18" r="16.5" fill="none" stroke="#f3eedd" stroke-width="1.6"/><path d="M20 1.5 24.9 12.6 36.6 13.3 27.7 21 30.6 32.6 20 26.3 9.4 32.6 12.3 21 3.4 13.3 15.1 12.6Z" fill="#ffcf4a"/><path d="M20 1.5V26.3L15.1 12.6ZM36.6 13.3 20 18 27.7 21ZM9.4 32.6 20 18 12.3 21ZM3.4 13.3 20 18 15.1 12.6ZM30.6 32.6 20 18 20 26.3Z" fill="#e0483f"/><path d="M9.4 33 6.5 45M10.6 33 10.5 45M30.6 33 33.5 45M29.4 33 29.5 45" stroke="#ff9d3c" stroke-width="1.8" stroke-linecap="round"/></svg>Philippine Water</h1>
+    <div class="tools"><button type="button" id="help-btn" aria-expanded="false" aria-controls="help">Help</button><button type="button" id="big" aria-pressed="false">Larger text</button><button type="button" id="share">Share</button></div>
+    <p class="bati" data-draw="bati" lang="fil"></p>
+    <div class="wl-date"><span class="hd-lab">Estimate for</span> <b class="wl-clock" data-draw="clock"></b> <span class="hd-day"><span data-draw="clock-date">—</span>, Manila<span data-draw="sun"></span></span></div>
     <div class="wl-name">
-      <h1 class="wl-h1">Philippine Water</h1>
-      <span class="wl-chip" data-view="tap">Estimated from utility reports</span>
-      <span class="wl-chip" data-view="now" hidden>2026 estimate, not metered</span>
-      <span class="wl-chip" data-view="years" hidden><span data-est="yes">Estimate for <span data-draw="chip-year">—</span></span><span data-est="no" hidden>PSA figures for <span data-draw="chip-year">—</span></span></span>
+      <button type="button" class="wl-chip term" data-term="estimate" data-est="yes">Estimated, not metered</button>
+      <span class="wl-chip" data-est="no" hidden>PSA figures for <span data-draw="chip-year">—</span></span>
+      <p class="wl-by">Designed by Aldrich Fenix and assisted by Claude Code</p>
+      <span class="share-msg" id="share-ok" role="status" hidden>Link copied.</span><span class="share-msg" id="share-no" role="status" hidden>Copy the address from your browser to share it.</span>
     </div>
-    <div><span class="wl-clock" data-draw="clock">—</span> <span class="wl-date"><span data-draw="clock-date">—</span>, Manila</span></div>
-    <p class="wl-by">Designed by Aldrich Fenix and assisted by Claude Code</p>
-    <div class="wl-share"><button type="button" id="share">Share this view</button> <span id="share-ok" role="status" hidden>Link copied.</span><span id="share-no" role="status" hidden>Copy the address from your browser to share it.</span></div>
+    <div class="habi" data-draw="habi" aria-hidden="true"><i class="h-luz"></i><i class="h-vis"></i><i class="h-min"></i></div>
   </header>
+
+  <div class="hello" id="hello" hidden><p>New here?</p><button type="button" id="hello-show">Show me</button><button type="button" id="hello-no">Skip</button></div>
+
+  <section class="help" id="help" aria-labelledby="help-title" hidden>
+    <h2 id="help-title" tabindex="-1">Three things to try<span class="fil" lang="fil">Tatlong puwedeng subukan</span></h2>
+    <ol>
+      <li><b>Pick your island group</b> to see its own numbers.</li>
+      <li><b>Search for your town</b> to see which utility supplies it, or tap a dam on the map.</li>
+      <li><b>Pick a dam</b> under “Dam levels” to see how full it is.</li>
+    </ol>
+    <p>Words with a dotted line, like <button type="button" class="term" data-term="ml">ML</button>, explain themselves when you tap them.</p>
+    <details class="wl-how"><summary>See every word explained</summary><dl class="words" id="words"></dl></details>
+    <button type="button" id="help-ok">Got it</button>
+  </section>
 
   <div class="wl-tabs" role="group" aria-label="What to show">
     <button type="button" id="view-tap" aria-pressed="true">Tap water now</button>
@@ -40,288 +57,307 @@
     <button type="button" id="view-years" aria-pressed="false">By year</button>
   </div>
 
-  <div class="wl-bar">
-  <div class="wl-isles" role="group" aria-label="Island group">
-    <button type="button" data-isle-pick="all" aria-pressed="true">All</button>
-    <button type="button" data-isle-pick="luz" aria-pressed="false">Luzon</button>
-    <button type="button" data-isle-pick="vis" aria-pressed="false">Visayas</button>
-    <button type="button" data-isle-pick="min" aria-pressed="false">Mindanao</button>
-  </div>
-  <button type="button" id="menu" aria-expanded="false" aria-controls="menu-list" aria-label="Jump to a section"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Jump to</span></button>
-  <nav class="wl-menu" id="menu-list" aria-label="Sections" hidden>
-    <button type="button" data-go="now">Right now</button>
-    <button type="button" data-go="day">Through the day</button>
-    <button type="button" data-go="daily" data-isle="all luz min">Dam levels</button>
-    <button type="button" data-go="utilities-card">Who supplies the water</button>
-    <button type="button" data-go="planned">Planned projects</button>
-    <button type="button" data-go="losses-card" data-isle="all luz">What if less was lost?</button>
-    <button type="button" data-go="yearly">Compare the years</button>
-    <button type="button" data-go="bill">Check your own water use</button>
-    <button type="button" data-go="official">Sources</button>
-  </nav>
+  <div class="wl-isles" role="group" aria-label="Island group, with its water use">
+    <button type="button" class="h-all" data-isle-pick="all" aria-pressed="true"><span class="tatlo" aria-hidden="true"><i class="h-luz"></i><i class="h-vis"></i><i class="h-min"></i></span>All</button>
+    <button type="button" class="h-luz" data-isle-pick="luz" aria-pressed="false">Luzon</button>
+    <button type="button" class="h-vis" data-isle-pick="vis" aria-pressed="false">Visayas</button>
+    <button type="button" class="h-min" data-isle-pick="min" aria-pressed="false">Mindanao</button>
   </div>
 
+  <div class="say" id="say">
+    <p class="sagot" data-draw="sagot" lang="fil"></p>
+    <p class="sagot-2" data-draw="sagot-2" lang="fil"></p>
+    <p data-draw="plain" aria-live="polite"></p>
+    <p class="say-from"><span data-draw="say-from"></span> For water interruptions, see <a href="https://www.mayniladwater.com.ph/" target="_blank" rel="noopener">Maynilad</a>, <a href="https://www.manilawater.com/" target="_blank" rel="noopener">Manila Water</a> or your own utility.</p>
+  </div>
+
+  <div class="tick" id="tick" data-draw="tick" data-own role="region" aria-label="Short notes" hidden><b id="tick-tag"></b><p id="tick-text"></p><button type="button" id="tick-next" aria-label="Next note">›</button><button type="button" id="tick-stop" aria-label="Pause the notes">❚❚</button></div>
+
+  <main>
   <div class="wl">
     <div class="wl-side">
-      <section class="wl-map" id="map">
+    <section class="wl-map" id="map" aria-label="Map of dams, utilities, projects and permits">
+      <form class="wl-find" role="search">
+        <label class="wl-sr" for="find">Find your town, a dam, a utility or a project</label>
+        <input id="find" type="search" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Find your town, a dam or a utility">
+        <ul id="find-list" role="listbox" aria-label="Matches" hidden></ul>
+      </form>
+      <div class="wl-ctl wl-layers four" role="group" aria-label="What to show on the map">
+        <button type="button" data-layer="dams" aria-pressed="true">Dams<small>levels</small></button>
+        <button type="button" data-layer="taps" aria-pressed="false">Tap water<small>utilities</small></button>
+        <button type="button" data-layer="projects" aria-pressed="false">Projects<small>planned</small></button>
+        <button type="button" data-layer="permits" aria-pressed="false">Permits<small>by use</small></button>
+      </div>
+      <div class="wl-stage">
         <div data-draw="map" style="min-height:290px;position:relative"></div>
-        <div class="wl-mapkey" data-use="none" data-isle="all luz min"><span class="k-near">Near or above normal high</span><span class="k-mid">1 to 10 m below</span><span class="k-far">Over 10 m below</span><span class="k-none">No normal level given</span></div>
-        <p class="wl-cap"><span data-use="none" data-isle="all luz min">Dots are dams<span data-isle="all min"> and Lake Lanao</span>, coloured by how far the water is from its normal high level. <span data-isle="luz min" hidden>Tap one for its reading, which also fills the tank under “Dam levels”. </span></span><span data-use="none" data-isle="vis">No dam here is on PAGASA’s list. </span><span data-use="some" hidden>Circles show where the permits for this use are, sized by volume in m³ a second. Tap the use again to clear them. <span data-isle="luz" hidden>Palawan is off this view. </span></span><span data-isle="all"><b style="color:var(--color-fg)">Tap an island to zoom in.</b> <span data-view="tap">The big numbers are tap water used so far today, in million litres (ML), where the utilities below serve.</span><span data-view="now" hidden>The big numbers are water taken so far today, in million m³, split by water permits.</span><span data-view="years" hidden>The big numbers are water taken that year, in billion m³, split by water permits.</span></span><span data-use="none" data-isle="vis min" hidden>Squares are the utilities counted here, with million litres (ML) a day.</span></p>
-      </section>
-      <section class="pg-card" id="angat" data-isle="all luz">
-        <h2 class="pg-h2">Angat Dam since January 2026</h2>
-        <p class="pg-sub">Metres. Angat supplies more than 80% of Metro Manila’s raw water. It hit a record low in July 2026 and had refilled by December.</p>
-        <div class="pg-chart" data-draw="angatchart" style="min-height:250px"></div>
-        <p class="pg-sub">Dots are reported readings. The dashed line runs to PAGASA’s forecast.</p>
-      </section>
+        <div class="wl-zoom" role="group" aria-label="Zoom the map"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out" disabled>−</button><button type="button" id="zoom-all" disabled>Reset</button></div>
+      </div>
+      <div class="wl-pick" id="pick" role="region" aria-label="Details of the picked place" aria-live="polite" hidden></div>
+      <p class="wl-tip"><span data-layer-note="dams" data-isle="all luz min">Tap a dam for its level. Pinch or press + to zoom in.</span><span data-layer-note="dams" data-isle="vis" hidden>PAGASA’s list has no dam in Visayas. Try Tap water, Projects or Permits.</span><span data-layer-note="taps" hidden>Tap a utility to see what it supplies.</span><span data-layer-note="projects" hidden>Tap a project for its size and target. Hollow marks are only proposed.</span><span data-layer-note="permits" hidden>Circles show how much water users may take in each region, in m³ a second.</span></p>
+      <div class="wl-key2" data-draw="mapkey" data-own role="group" aria-label="Show only one kind"></div>
+      <details class="wl-how"><summary>About this map</summary>
+        <p class="wl-cap" data-layer-note="dams">Dots are the dams on PAGASA’s list, plus Lake Lanao and Pulangi from a news report. The colour shows how far the water is from its <button type="button" class="term" data-term="nhwl">normal high level</button>. PAGASA’s list has no dam in Visayas.</p>
+        <p class="wl-cap" data-layer-note="taps" hidden>These seven utilities cover about <b data-draw="u-share">—</b> of the piped water PSA counts nationwide. The marks are sized by how much they supply a day.</p>
+        <p class="wl-cap" data-layer-note="projects" hidden>Projects that serve several towns have no single place, so they are only in the list under “New water projects”.</p>
+        <p class="wl-cap" data-layer-note="permits" hidden>From a 2023 World Bank paper. Its 12 regions are placed roughly. These <button type="button" class="term" data-term="permit">permits</button> also set the island split under “All water now” and “By year”.</p>
+        <p class="wl-cap">All positions are approximate. Map outline: Natural Earth.</p>
+      </details>
+    </section>
     </div>
 
     <div class="wl-side">
-      <section class="pg-card" id="now">
-        <div class="wl-head">
-          <div class="wl-hero">
-            <div class="wl-lab" data-view="tap"><span data-draw="isle-1">—</span>: tap water used by the main utilities’ customers today, as of <span data-draw="r-time">—</span></div>
-            <div class="wl-lab" data-view="now" hidden><span data-draw="isle-2">—</span>: water taken today, about, as of <span data-draw="r-time">—</span><span data-only="used" hidden>, leaving out hydropower</span></div>
-            <div class="wl-lab" data-view="years" hidden><span data-draw="isle-3">—</span>: water taken in <span data-draw="r-year">—</span><span data-only="used" hidden>, leaving out hydropower</span></div>
-            <span class="wl-big" data-draw="r-total">—</span><span data-view="tap">million litres</span><span data-view="now" hidden>million m³</span><span data-view="years" hidden>billion m³</span>
+      <section class="pg-card wall" id="now">
+        <div class="fig">
+          <div class="fig-a">
+            <div class="wl-lab"><span data-draw="fig-who">—</span> <span class="fig-tag" data-draw="fig-tag" data-own hidden></span></div>
+            <div class="fig-big"><span class="wl-big" data-draw="r-total">—</span><span><button type="button" class="term" data-term="ml" data-view="tap">ML</button><button type="button" class="term" data-term="mcm" data-view="now" hidden>million m³</button><button type="button" class="term" data-term="bcm" data-view="years" hidden>billion m³</button></span></div>
+            <div class="fig-note" data-draw="fig-note"></div>
+            <p class="bawat" data-draw="bawat" data-own hidden></p>
           </div>
-          <div data-view="tap" data-isle="all luz"><div class="wl-lab">Maynilad, million litres</div><div class="wl-num" data-draw="t-may">—</div></div>
-          <div data-view="tap" data-isle="all luz"><div class="wl-lab">Manila Water, million litres</div><div class="wl-num" data-draw="t-mw">—</div></div>
-          <div data-view="tap" data-isle="vis min" hidden><div class="wl-lab">All of 2026, million m³</div><div class="wl-num" data-draw="t-year">—</div></div>
-          <div data-view="now" hidden><div class="wl-lab">All of 2026, billion m³</div><div class="wl-num" data-draw="n-year">—</div></div>
-          <div data-view="now" data-isle="all" hidden><div class="wl-lab">Piped, million m³</div><div class="wl-num" data-draw="n-tap">—</div></div>
-          <div data-view="years" hidden><div class="wl-lab">Change on the year before</div><div class="wl-num" data-draw="r-chg">—</div></div>
-          <div data-view="years" data-isle="all" hidden><div class="wl-lab">Water stress</div><div class="wl-num" data-draw="r-stress">—</div></div>
-          <div data-isle="luz vis min" data-view="now years" hidden><div class="wl-lab">Share of the country</div><div class="wl-num" data-draw="x-share">—</div></div>
-          <div data-isle="vis min" data-view="tap" hidden><div class="wl-lab">Share of all these utilities</div><div class="wl-num" data-draw="x-share">—</div></div>
-          <div data-isle="min" hidden><div class="wl-lab">Lake Lanao, <span data-draw="ll-date">—</span></div><div class="wl-num"><span data-draw="ll-now">—</span> <small>m</small></div></div>
-          <div data-isle="all luz"><div class="wl-lab">Angat Dam, <span data-draw="a-date">—</span></div><div class="wl-num"><span data-draw="a-now">—</span> <small>m</small></div></div>
+          <div class="fig-b" data-isle="all luz">
+            <div class="wl-lab">Angat Dam, <span data-draw="a-date">—</span></div>
+            <div class="fig-mid"><span data-draw="a-now">—</span> <small>m</small></div>
+            <div class="fig-note"><b data-draw="a-gap">—</b> m from its <button type="button" class="term" data-term="nhwl">normal high</button></div>
+            <div class="fig-spark" data-draw="fig-spark"></div>
+          </div>
+          <div class="fig-b" data-isle="vis" hidden>
+            <div class="wl-lab">All of 2026, tap water</div>
+            <div class="fig-mid"><span data-draw="t-year">—</span></div>
+            <div class="fig-note">million m³ in Metro Cebu and Boracay, estimated</div>
+          </div>
+          <div class="fig-b" data-isle="min" hidden>
+            <div class="wl-lab">Lake Lanao, <span data-draw="ll-date">—</span></div>
+            <div class="fig-mid"><span data-draw="ll-now">—</span> <small>m</small></div>
+            <div class="fig-note">the newest reading found</div>
+          </div>
+          <div class="fig-c" data-isle="all">
+            <div class="wl-lab"><button type="button" class="term" data-term="stress">Water stress</button></div>
+            <div class="fig-mid"><span data-draw="fig-stress">—</span></div>
+            <div class="fig-note"><span data-draw="fig-stress-note">—</span></div>
+            <div class="fig-note"><button type="button" class="term" data-term="mwss">MWSS</button> may draw <b data-draw="mw-cms">—</b> <button type="button" class="term" data-term="cms">m³/s</button> from Angat</div>
+          </div>
+          <div class="fig-c" data-isle="luz vis min" hidden>
+            <div class="wl-lab">Share of the country</div>
+            <div class="fig-mid"><span data-draw="x-share">—</span></div>
+            <div class="fig-note"><span data-view="tap">of the tap water counted here</span><span data-view="now years" hidden>of all water taken, split by water permits</span></div>
+          </div>
         </div>
-        <p class="wl-tick" data-view="tap now"><b data-draw="tick">—</b> <span data-view="tap">litres</span><span data-view="now" hidden>m³</span> since you opened this page, at about <span data-draw="rate">—</span> a second.</p>
-        <p class="wl-say" data-view="tap"><span data-isle="all luz">Worked out from what Maynilad and Manila Water billed in 2026 and how much they usually bill in the rest of the year</span><span data-isle="all">, plus the daily demand Cebu’s and Davao’s water districts report</span><span data-isle="vis" hidden>Worked out from the daily demand Metro Cebu’s water district reports and what Manila Water billed in Boracay in 2026</span><span data-isle="min" hidden>Worked out from the daily demand Davao City’s water district reports</span>. It is spread evenly through the day.</p>
-        <p class="wl-say" data-view="now" hidden>Worked out from a 2026 estimate, spread evenly through the day. PSA’s real 2026 figure is due around September 2027. In past years this method missed by <b data-draw="mt-avg">—</b> on average.<span data-isle="luz vis min" hidden> The island’s part follows older water permits, so it is rougher.</span></p>
-        <p class="wl-say" data-view="years" hidden>Hydropower and steam plants took <b data-draw="r-power">—</b> billion m³ of it. Hydropower puts back the water it uses.<span data-isle="luz vis min" hidden> PSA counts only the whole country, so each island’s part follows older water permits and is rough.</span></p>
+        <p class="wl-old" data-draw="old-dam" data-own hidden></p>
+        <p class="wl-tick" data-view="tap now"><b data-draw="count">—</b> <span data-view="tap">litres</span><span data-view="now" hidden>m³</span> since you opened this page, at about <span data-draw="rate">—</span> a second.</p>
+        <details class="wl-how" id="live-status">
+          <summary>How is this estimated?</summary>
+          <p class="pg-sub" data-view="tap"><span data-isle="all luz">Worked out from what Maynilad and Manila Water billed in 2026 and how much they usually bill in the rest of the year</span><span data-isle="all">, plus the daily demand Cebu’s and Davao’s water districts report</span><span data-isle="vis" hidden>Worked out from the daily demand Metro Cebu’s water district reports and what Manila Water billed in Boracay in 2026</span><span data-isle="min" hidden>Worked out from the daily demand Davao City’s water district reports</span>. It is spread evenly through the day.</p>
+          <p class="pg-sub" data-view="now" hidden>Worked out from a 2026 estimate, spread evenly through the day. PSA’s real 2026 figure is due around September 2027. In past years this method missed by <b data-draw="mt-avg">—</b> on average.</p>
+          <p class="pg-sub" data-view="years" hidden>Hydropower and steam plants took <b data-draw="r-power">—</b> billion m³ of it. Hydropower puts back the water it uses.</p>
+          <p class="pg-sub" data-view="now years" data-isle="luz vis min" hidden>PSA counts only the whole country, so each island’s part follows older water permits and is rough.</p>
+          <p class="pg-sub">Maynilad and Manila Water report the water they bill every three months, not every day. So the daily numbers here follow the clock, and they change only when a new report comes out. The districts report demand, which can include some leaks.</p>
+          <p class="pg-sub">“All water now” and “By year” use PSA’s yearly accounts up to 2025 and an estimate for 2026. PSA works out most of the water that farms, factories and power plants take from their permits, not from meters.</p>
+          <p class="pg-sub">A scheduled Claude task looks for new dam levels and utility reports each morning. Last checked: <b data-draw="last-check">—</b>.</p>
+        </details>
       </section>
 
-      <section class="pg-card" id="uses">
-        <h2 class="pg-h2">Water permits by use, <span data-draw="isle-4">—</span></h2>
-        <p class="pg-sub">What users may take from rivers and lakes, in m³ a second, from a 2023 World Bank paper. Tap a use to show where it is on the map.</p>
-        <div class="wl-en" data-draw="uses" style="min-height:208px"></div>
-        <p class="wl-cap" style="margin-left:0">These permits also set the island split under “All water now” and “By year”.</p>
+      <section class="pg-card wall" id="mix">
+        <h2 class="pg-h2">Where the water goes, nationwide<span class="fil" lang="fil">Saan napupunta ang tubig natin?</span></h2>
+        <div class="wl-mix" data-draw="mixbar" role="img" aria-label="Share of all water taken in 2026, estimated"></div>
+        <p class="pg-sub">Share of all water taken in 2026, estimated from PSA’s 2025 split. Homes and businesses get theirs through the piped part. In 2025, <b data-draw="m-surf">—</b> came from rivers, lakes and reservoirs and <b data-draw="m-ground">—</b> from groundwater.</p>
       </section>
 
-      <section class="pg-card" id="day">
-        <h2 class="pg-h2" data-view="tap">Tap water used through the day, <span data-draw="isle-5">—</span></h2>
-        <h2 class="pg-h2" data-view="now" hidden>Water taken through the day, <span data-draw="isle-5">—</span></h2>
-        <h2 class="pg-h2" data-view="years" hidden>Water taken through the years, <span data-draw="isle-5">—</span></h2>
-        <div class="pg-chart" data-draw="daychart" style="min-height:170px"></div>
-        <div class="pg-leg" style="margin:8px 0 2px" data-view="tap"><span class="k-may" data-isle="all luz">Maynilad</span><span class="k-mw" data-isle="all luz vis">Manila Water</span><span class="k-dist" data-isle="all">Cebu and Davao districts</span><span class="k-dist" data-isle="vis" hidden>Metro Cebu’s water district</span><span class="k-dist" data-isle="min" hidden>Davao City’s water district</span></div>
-        <div class="pg-leg" style="margin:8px 0 2px" data-view="now years" hidden><span class="k-p" data-only="total">Hydropower and steam</span><span class="k-d" data-isle="all">Taken directly</span><span class="k-t" data-isle="all">Piped</span><span class="k-d" data-isle="luz vis min" hidden>All other water, piped or taken directly</span></div>
-        <input class="wl-range" id="slot" type="range" min="0" max="287" step="1" aria-label="Time of day" data-view="tap now">
-        <input class="wl-range" id="yearslot" type="range" min="2015" max="2026" step="1" value="2026" aria-label="Year" data-view="years" hidden>
-        <div class="wl-ctl">
-          <button type="button" id="play" aria-pressed="false"><span class="on"><span data-view="tap now">Play the day</span><span data-view="years" hidden>Play the years</span></span><span class="off" hidden>Pause</span></button>
-          <button type="button" id="sync" aria-pressed="true"><span data-view="tap now">Match the clock</span><span data-view="years" hidden>Latest year</span></button>
-          <select class="dash-select" id="lens" data-view="now years" hidden aria-label="Which water to count"><option value="total" selected>All water</option><option value="used">Without hydropower</option></select>
+      <div class="duo">
+      <section class="pg-card wall" id="dams" data-wall>
+        <h2 class="pg-h2">Dam levels<span class="fil" lang="fil">Taas ng tubig sa mga dam</span></h2>
+        <p class="pg-sub" data-isle="vis" hidden>PAGASA’s list has no dam in Visayas. Pick All, Luzon or Mindanao to see one.</p>
+        <div data-isle="all luz min">
+        <div class="wl-chips" data-draw="dam-chips" role="group" aria-label="Dam" style="min-height:42px"></div>
+        <div class="wl-dam">
+          <div data-nh="yes" data-draw="dam-gauge" class="pg-chart" style="min-height:220px;margin:0"></div>
+          <p class="pg-sub" data-nh="no" hidden style="margin:0">No normal high level is given for this one, so there is nothing to measure it against.</p>
+          <div>
+            <h3 data-draw="dm-name">—</h3>
+            <p class="pg-age" data-draw="dm-age">—</p>
+            <div class="pg-row"><span>Level</span><b><span data-draw="dm-level">—</span> m</b></div>
+            <div class="pg-row" data-nh="yes"><span>Normal high</span><b><span data-draw="dm-nh">—</span> m</b></div>
+            <div class="pg-row" data-nh="yes"><span>Difference</span><b><span data-draw="dm-gap">—</span> m</b></div>
+            <div class="pg-row"><span>In 24 hours</span><b data-draw="dm-chg">—</b></div>
+          </div>
+        </div>
+        </div>
+        <details class="wl-how"><summary>About the tank, and all readings</summary>
+          <p class="pg-sub">The tank shows only the top part of a dam, from 35 m below its normal high level. It is not the whole depth.</p>
+          <div class="pg-tw pg-src"><table class="pg-tbl">
+            <thead><tr><th>Date</th><th class="l">Dam</th><th>Level, m</th><th class="l">Source</th></tr></thead>
+            <tbody data-draw="reading-rows"></tbody>
+          </table></div>
+        </details>
+      </section>
+      <section class="pg-card wall" id="panel" aria-label="More views">
+        <div class="pn-tabs" id="pn-tabs" role="group" aria-label="Choose a view"></div>
+        <div class="pn-track" id="pn-track">
+        <div class="pn-slide" id="day" data-tab="Today">
+          <h3 class="pn-h"><span data-view="tap">Tap water used through the day</span><span data-view="now" hidden>Water taken through the day</span><span data-view="years" hidden>Water taken through the years</span>, <span data-draw="isle-5">—</span></h3>
+          <p class="pg-sub">Drag along the chart to change the <span data-view="tap now">time</span><span data-view="years" hidden>year</span>. The numbers above and on the map follow.</p>
+          <div class="pg-chart" data-draw="daychart" style="min-height:188px"></div>
+          <div class="pg-leg" data-view="tap"><span class="k-may" data-isle="all luz">Maynilad</span><span class="k-mw" data-isle="all luz vis">Manila Water</span><span class="k-dist" data-isle="all">Cebu and Davao districts</span><span class="k-dist" data-isle="vis" hidden>Metro Cebu’s district</span><span class="k-dist" data-isle="min" hidden>Davao City’s district</span></div>
+          <div class="pg-leg" data-view="now years" hidden><span class="k-p" data-only="total">Hydropower and steam</span><span class="k-d" data-isle="all">Taken directly</span><span class="k-t" data-isle="all">Piped</span><span class="k-d" data-isle="luz vis min" hidden>All other water</span></div>
+          <input class="wl-range" id="slot" type="range" min="0" max="287" step="1" aria-label="Time of day" data-view="tap now">
+          <input class="wl-range" id="yearslot" type="range" min="2015" max="2026" step="1" value="2026" aria-label="Year" data-view="years" hidden>
+          <p class="buhay" data-draw="buhay" data-own></p>
+          <div class="wl-ctl">
+            <button type="button" id="play" aria-pressed="false"><span class="on"><span data-view="tap now">Play the day</span><span data-view="years" hidden>Play the years</span></span><span class="off" hidden>Pause</span></button>
+            <button type="button" id="sync" aria-pressed="true"><span data-view="tap now">Match the clock</span><span data-view="years" hidden>Latest year</span></button>
+            <select id="lens" data-view="now years" hidden aria-label="Which water to count"><option value="total" selected>All water</option><option value="used">Without hydropower</option></select>
+          </div>
+        </div>
+        <div class="pn-slide" id="angat" data-tab="Angat Dam">
+          <h3 class="pn-h">Angat Dam since January 2026, metres</h3>
+          <p class="pg-sub">Angat supplies more than 80% of Metro Manila’s raw water. It hit a record low in July and had refilled by December.</p>
+          <div class="pg-chart" data-draw="angatchart" style="min-height:250px"></div>
+          <div class="pg-tw"><table class="pg-tbl">
+            <thead><tr><th>Reading</th><th>Date</th><th>Level, m</th><th>From normal high, m</th></tr></thead>
+            <tbody data-draw="out-rows"></tbody>
+          </table></div>
+          <p class="pg-sub">The dashed line runs to PAGASA’s forecast.</p>
+        </div>
+        <div class="pn-slide" id="rain" data-tab="Rain">
+          <h3 class="pn-h">Rain expected at the dams<span class="fil" lang="fil">Ulan sa mga dam</span></h3>
+          <div id="rain-box"><p class="pg-sub">Loading the forecast…</p></div>
+          <p class="pg-sub">A computer forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), not a gauge at the dam. For warnings, follow <a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener">PAGASA</a>.</p>
+        </div>
+        <div class="pn-slide" id="bill" data-tab="Your use">
+          <h3 class="pn-h">Check your own water use<span class="fil" lang="fil">Gaano karami ang gamit mong tubig?</span></h3>
+          <p class="pg-sub">Use the <button type="button" class="term" data-term="m3">cubic metres</button> on your last monthly bill. The starting numbers are only an example.</p>
+          <div class="pg-form">
+            <label>Water used, m³ a month<input type="number" inputmode="decimal" id="in-m3" min="0" max="1000" step="any" value="20"><input class="wl-range wl-plain" type="range" id="sl-m3" min="1" max="80" step="1" value="20" aria-label="Water used, m³ a month"></label>
+            <label>People at home<input type="number" inputmode="numeric" id="in-people" min="1" max="50" step="1" value="4"><input class="wl-range wl-plain" type="range" id="sl-people" min="1" max="12" step="1" value="4" aria-label="People at home"></label>
+          </div>
+          <div class="sg-big" style="margin-top:12px"><b data-draw="b-litres">—</b> <span>litres a person a day</span></div>
+          <div class="pg-chart" data-draw="b-scale" style="min-height:84px"></div>
+          <p class="pg-sub">The UN says countries should aim for at least <b data-draw="un-lo">—</b> to <b data-draw="un-hi">—</b> litres. The average Maynilad connection, businesses included, was billed <b data-draw="b-avg">—</b> m³ a month in 2025.</p>
+        </div>
         </div>
       </section>
-
-      <section class="pg-card" id="groups" data-isle="all">
-        <h2 class="pg-h2" data-view="tap">Island consumption</h2>
-        <h2 class="pg-h2" data-view="now years" hidden>Water taken by island group</h2>
-        <p class="pg-sub" data-view="tap">Tap water used so far today. Luzon is Metro Manila, Rizal, Cavite, Laguna and Clark. Visayas is Metro Cebu and Boracay. Mindanao is Davao City.</p>
-        <p class="pg-sub" data-view="tap">Over all of 2026, that comes to about <b data-draw="i-luz">—</b> million m³ in Luzon, <b data-draw="i-vis">—</b> in Visayas and <b data-draw="i-min">—</b> in Mindanao.</p>
-        <p class="pg-sub" data-view="now years" hidden>An estimate, split by water permits.</p>
-        <div class="pg-chart" data-draw="groupbars" style="min-height:138px"></div>
-      </section>
-
-      <section class="pg-card" id="mix" data-isle="all">
-        <h2 class="pg-h2">Where the water came from in 2025</h2>
-        <div class="wl-mix" data-draw="mixbar" role="img" aria-label="Share of 2025 water: rivers, lakes and reservoirs, and groundwater"></div>
-        <div class="wl-key"><span class="k-t">Rivers, lakes and reservoirs <b data-draw="m-surf">—</b></span><span class="k-p">Groundwater <b data-draw="m-ground">—</b></span></div>
-      </section>
-
-  <section class="pg-card" id="outlook" data-isle="all luz">
-    <h2 class="pg-h2">PAGASA’s outlook for Angat Dam</h2>
-    <p class="pg-sub">Normal high is 212 m. The minimum operating level is 180 m.</p>
-    <div class="pg-tw">
-      <table class="pg-tbl">
-        <thead><tr><th>Reading</th><th>Date</th><th>Level, m</th><th>From normal high, m</th></tr></thead>
-        <tbody data-draw="out-rows"></tbody>
-      </table>
-    </div>
-  </section>
-
+      </div>
     </div>
   </div>
 
-  <section class="pg-card" id="daily" data-isle="all luz min">
-    <h2 class="pg-h2">Dam levels</h2>
-    <p class="pg-sub">Pick a dam, or tap one on the map after you zoom in. The newest reading shows.</p>
-    <div class="wl-chips" data-draw="dam-chips" role="group" aria-label="Dam" style="min-height:42px"></div>
-    <div class="wl-dam">
-      <div data-nh="yes" data-draw="dam-gauge" class="pg-chart" style="min-height:220px;margin:0"></div>
-      <p class="pg-sub" data-nh="no" hidden style="margin:0">No normal high level is given for this one, so there is nothing to measure it against.</p>
-      <div>
-        <h3 data-draw="dm-name">—</h3>
-        <p class="pg-age" data-draw="dm-age">—</p>
-        <div class="pg-row"><span>Level</span><b><span data-draw="dm-level">—</span> m</b></div>
-        <div class="pg-row" data-nh="yes"><span>Normal high</span><b><span data-draw="dm-nh">—</span> m</b></div>
-        <div class="pg-row" data-nh="yes"><span>Difference</span><b><span data-draw="dm-gap">—</span> m</b></div>
-        <div class="pg-row"><span>In 24 hours</span><b data-draw="dm-chg">—</b></div>
-      </div>
-    </div>
-    <p class="wl-cap" data-nh="yes" style="margin-left:0">The tank shows only the top part of the dam, from 35 m below its normal high level. It is not the whole depth.</p>
-    <details id="all-readings" style="margin-top:var(--cds-gap-md)">
-      <summary>All readings and where they came from</summary>
-      <div class="pg-tw pg-src">
-        <table class="pg-tbl">
-          <thead><tr><th>Date</th><th class="l">Dam</th><th>Level, m</th><th class="l">Source</th></tr></thead>
-          <tbody data-draw="reading-rows"></tbody>
-        </table>
-      </div>
-    </details>
-  </section>
+  <div class="grp-top"><h2>More details<span class="fil" lang="fil">Marami pang detalye</span></h2><button type="button" id="grp-all">Open all</button></div>
 
-  <section class="pg-card" id="utilities-card">
-    <h2 class="pg-h2">Who supplies the tap water, <span data-draw="isle-6">—</span></h2>
-    <p class="pg-sub">The daily figure is the pace expected now. The yearly one adds up what was billed so far and what is usually billed in the months left. <span data-isle="all">Together they cover about <b data-draw="u-share">—</b> of the piped water PSA counts nationwide, so the real island totals are higher.</span></p>
-    <div class="pg-tw">
-      <table class="pg-tbl">
-        <thead><tr><th>Utility</th><th>Million litres a day</th><th>All of 2026, million m³</th><th class="l">Based on</th></tr></thead>
+  <details class="grp" id="g-supply">
+    <summary><h2>Who supplies the water<span class="fil" lang="fil">Sino ang nagsu-supply ng tubig?</span></h2><span class="grp-say" data-draw="g1"></span></summary>
+    <div class="grp-in">
+    <div class="pair">
+    <section class="pg-card" id="utilities-card">
+      <h2 class="pg-h2">Utilities, <span data-draw="isle-6">—</span></h2>
+      <p class="pg-sub">The daily figure is the pace expected now. The yearly one adds what was billed so far to what is usually billed in the months left.</p>
+      <div class="pg-tw"><table class="pg-tbl">
+        <thead><tr><th>Utility</th><th><button type="button" class="term" data-term="ml">ML</button> a day</th><th>2026, million m³</th><th class="l">Based on</th></tr></thead>
         <tbody data-draw="use-rows"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="pg-card" id="planned">
-    <h2 class="pg-h2">Planned water projects, <span data-draw="isle-7">—</span></h2>
-    <p class="pg-sub">New supply for homes and businesses, in million litres a day. Proposed projects are less certain, and some may never be built. Tick the ones you want to add up.</p>
-    <div class="wl-three">
-      <div><div class="wl-lab">Utilities above, now</div><div class="wl-num" data-draw="pl-now">—</div></div>
-      <div><div class="wl-lab">Being built</div><div class="wl-num" data-draw="pl-bld">—</div></div>
-      <div><div class="wl-lab">Proposed</div><div class="wl-num" data-draw="pl-pro">—</div></div>
-    </div>
-    <div class="wl-ctl" role="group" aria-label="Which projects to list">
-      <button type="button" data-plan="building" aria-pressed="true">Being built</button>
-      <button type="button" data-plan="proposed" aria-pressed="false">Proposed</button>
-    </div>
-    <div class="pg-tw">
-      <table class="pg-tbl">
-        <thead><tr><th>Project</th><th>Million litres a day</th><th class="l">Target</th></tr></thead>
-        <tbody data-draw="plan-rows"></tbody>
-      </table>
-    </div>
-    <div data-pick="some" hidden style="margin-top:12px" role="status">
-      <span class="wl-num">+<span data-draw="pk-ml">—</span></span> million litres a day from <b data-draw="pk-n">—</b>, or <b data-draw="pk-pct">—</b> of what the utilities above use now.
-      <div class="wl-ctl"><button type="button" id="pk-clear">Clear the ticks</button></div>
-    </div>
-    <p class="pg-sub" data-plan-empty hidden>None found for this island group.</p>
-    <p class="wl-cap" style="margin-left:0">Collected from news reports and company pages, so smaller projects are missing. Each target links to its source.</p>
-  </section>
-
-  <section class="pg-card" id="mwss-card" data-isle="all luz">
-    <h2 class="pg-h2">What MWSS may draw from Angat Dam</h2>
-    <p class="pg-sub">MWSS passes this raw water to Maynilad and Manila Water. The usual allowance is 50 to 52 m³ a second. The water board has set <b data-draw="mw-cms">—</b> m³ a second since <b data-draw="mw-month">—</b>, the newest figure found.</p>
-    <div class="pg-tw">
-      <table class="pg-tbl">
-        <thead><tr><th>From</th><th>m³ a second</th><th>Million litres a day</th><th class="l">Source</th></tr></thead>
+      </table></div>
+    </section>
+    <section class="pg-card" id="groups" data-isle="all">
+      <h2 class="pg-h2"><span data-view="tap">Tap water used so far today, by island</span><span data-view="now" hidden>Water taken so far today, by island</span><span data-view="years" hidden>Water taken in <span data-draw="r-year">—</span>, by island</span></h2>
+      <p class="pg-sub" data-view="tap">Luzon is Metro Manila, Rizal, Cavite, Laguna and Clark. Visayas is Metro Cebu and Boracay. Mindanao is Davao City. Other towns aren’t counted, so the real totals are higher.</p>
+      <p class="pg-sub" data-view="now years" hidden>An estimate, split by water permits.</p>
+      <div class="pg-chart" data-draw="groupbars" style="min-height:138px"></div>
+    </section>
+    <section class="pg-card" id="mwss-card" data-isle="all luz">
+      <h2 class="pg-h2">What <button type="button" class="term" data-term="mwss">MWSS</button> may draw from Angat</h2>
+      <p class="pg-sub">MWSS passes this <button type="button" class="term" data-term="raw">raw water</button> to Maynilad and Manila Water. The usual allowance is 50 to 52 m³ a second. The <button type="button" class="term" data-term="nwrb">water board</button> has set <b data-draw="mw-cms">—</b> since <b data-draw="mw-month">—</b>, the newest figure found.</p>
+      <div class="pg-tw"><table class="pg-tbl">
+        <thead><tr><th>From</th><th>m³ a second</th><th>ML a day</th><th class="l">Source</th></tr></thead>
         <tbody data-draw="alloc-rows"></tbody>
-      </table>
+      </table></div>
+    </section>
     </div>
-  </section>
-
-  <section class="pg-card" id="live-status">
-    <h2 class="pg-h2">How current this is</h2>
-    <p class="pg-sub">The figures come from data files saved with this page, so they change only when those files are updated. The dates below show how fresh they are.</p>
-    <p class="pg-sub">Maynilad and Manila Water report the water they bill every three months, not every day. So the daily numbers here are estimates that follow the clock, and they change only when a new report comes out. Cebu’s and Davao’s districts report demand, which can include some leaks.</p>
-    <p class="pg-sub">“All water now” and “By year” use PSA’s yearly accounts up to 2025 and an estimate for 2026. PSA works out most of the water that farms, factories and power plants take from their permits, not from meters.</p>
-    <p class="pg-sub">Newest dam reading: <b data-draw="last-dam">—</b>. Last checked for new figures: <b data-draw="last-check">—</b>.</p>
-  </section>
-
-  <section class="pg-card" id="method">
-    <h2 class="pg-h2">How good the 2026 estimate is</h2>
-    <p class="pg-sub">Each figure takes PSA’s 2025 number and adds the typical (median) yearly growth since 2015. The same method was then tested on each year from 2019 to 2025, using only the years before it.</p>
-    <div class="pg-tw">
-      <table class="pg-tbl">
-        <thead><tr><th>Figure</th><th>2026</th><th>Growth used</th><th>Average miss</th><th>Worst miss</th></tr></thead>
-        <tbody data-draw="method-rows"></tbody>
-      </table>
+    <section class="pg-card" id="losses-card" data-isle="all luz">
+      <h2 class="pg-h2">How much water Metro Manila’s utilities lose<span class="fil" lang="fil">Gaano karaming tubig ang nawawala?</span></h2>
+      <p class="pg-sub">Share <button type="button" class="term" data-term="lost">lost or never billed</button>, at the end of 2025. Nationwide, utilities lost or never billed <b data-draw="n-lost">—</b> billion m³ that year, up from <b data-draw="n-lost16">—</b> billion in 2016.</p>
+      <div class="pg-chart" data-draw="lostbars" style="min-height:92px"></div>
+      <h3 class="wl-h3">What if they lost less?</h3>
+      <p class="pg-sub">Move the sliders to try a different loss rate. They start with Maynilad at 20% as an example.</p>
+      <div class="wl-sl"><label for="wi-may">Maynilad</label><span><b data-draw="wi-may-v">—</b>, now <span data-draw="wi-may-now">—</span></span><input class="wl-range" id="wi-may" type="range" min="5" max="45" step="0.1" value="20"></div>
+      <div class="wl-sl"><label for="wi-mw">Manila Water</label><span><b data-draw="wi-mw-v">—</b>, now <span data-draw="wi-mw-now">—</span></span><input class="wl-range" id="wi-mw" type="range" min="5" max="45" step="0.1" value="13.6"></div>
+      <div class="sg-big" style="margin-top:10px"><b data-draw="wi-total">—</b> <span>million litres a day</span></div>
+      <p class="pg-sub" data-wi="more">That is extra water for customers, enough for about <b data-draw="wi-people">—</b> people at <b data-draw="un-hi">—</b> litres each a day.</p>
+      <p class="pg-sub" data-wi="less" hidden>That is water customers would no longer get.</p>
+      <p class="pg-sub" data-wi="same" hidden>These are today’s rates, so nothing changes.</p>
+      <div class="pg-chart" data-draw="wi-bars" style="min-height:138px"></div>
+      <div class="wl-ctl"><button type="button" id="wi-reset">Back to today’s rates</button></div>
+      <p class="wl-cap" style="margin-left:0">A rough guide. It takes the loss rates from the end of 2025 and the water billed now. Some lost water is used but never billed, so not all of it would become new supply.</p>
+    </section>
     </div>
-    <p class="pg-sub" style="margin-top:12px">The worst miss for all water was 2025, when PSA’s total jumped more than usual. PSA’s numbers follow permits, so they won’t show this year’s El Niño drought. The water actually used for hydropower and irrigation in 2026 was probably lower.</p>
-  </section>
+  </details>
 
-  <section id="year2025">
-    <h2 class="pg-h2">Whole country, 2026 estimate</h2>
-    <p class="pg-sub">Compared with PSA’s reported totals for 2025.</p>
-    <div class="pg-kpis" style="margin-top:var(--cds-gap-md)">
-      <div class="pg-card" id="kpi-total">
-        <div class="pg-lab">All water taken</div>
-        <div class="pg-big"><span data-draw="k-total">—</span> <span class="pg-unit">billion m³</span></div>
-        <div class="pg-chg"><span data-draw="k-total-c">—</span> vs 2025</div>
+  <details class="grp" id="g-plans">
+    <summary><h2>New water projects<span class="fil" lang="fil">Mga paparating na proyekto</span></h2><span class="grp-say" data-draw="g2"></span></summary>
+    <div class="grp-in one">
+    <section class="pg-card" id="planned">
+      <h2 class="pg-h2">Planned projects, <span data-draw="isle-7">—</span></h2>
+      <p class="pg-sub">New supply for homes and businesses, in million litres a day. Proposed projects are less certain, and some may never be built. Tick the ones you want to add up.</p>
+      <div class="wl-three">
+        <div><div class="wl-lab">Utilities now</div><div class="wl-num" data-draw="pl-now">—</div></div>
+        <div><div class="wl-lab">Being built</div><div class="wl-num" data-draw="pl-bld">—</div></div>
+        <div><div class="wl-lab">Proposed</div><div class="wl-num" data-draw="pl-pro">—</div></div>
       </div>
-      <div class="pg-card" id="kpi-used">
-        <div class="pg-lab">Without hydropower</div>
-        <div class="pg-big"><span data-draw="k-used">—</span> <span class="pg-unit">billion m³</span></div>
-        <div class="pg-chg"><span data-draw="k-used-c">—</span> vs 2025</div>
+      <div class="wl-ctl" role="group" aria-label="Which projects to list">
+        <button type="button" data-plan="building" aria-pressed="true">Being built</button>
+        <button type="button" data-plan="proposed" aria-pressed="false">Proposed</button>
+        <button type="button" id="map-plans">See them on the map</button>
       </div>
-      <div class="pg-card" id="kpi-tap">
-        <div class="pg-lab">Piped by utilities</div>
-        <div class="pg-big"><span data-draw="k-tap">—</span> <span class="pg-unit">billion m³</span></div>
-        <div class="pg-chg"><span data-draw="k-tap-c">—</span> vs 2025</div>
+      <div class="pg-tw"><table class="pg-tbl">
+        <thead><tr><th>Project</th><th>ML a day</th><th class="l">Target</th></tr></thead>
+        <tbody data-draw="plan-rows"></tbody>
+      </table></div>
+      <div data-pick="some" hidden style="margin-top:12px" role="status">
+        <span class="wl-num">+<span data-draw="pk-ml">—</span></span> million litres a day from <b data-draw="pk-n">—</b>, or <b data-draw="pk-pct">—</b> of what these utilities supply now.
+        <div class="wl-ctl"><button type="button" id="pk-clear">Clear the ticks</button></div>
       </div>
-      <div class="pg-card" id="kpi-spend">
-        <div class="pg-lab">Spent on water</div>
-        <div class="pg-big">₱<span data-draw="k-spend">—</span> <span class="pg-unit">billion</span></div>
-        <div class="pg-chg"><span data-draw="k-spend-c">—</span> vs 2025</div>
+      <p class="pg-sub" data-plan-empty hidden>None found for this island group.</p>
+      <p class="wl-cap" style="margin-left:0">Collected from news reports and company pages, so smaller projects are missing. Each target links to its source.</p>
+    </section>
+    </div>
+  </details>
+
+  <details class="grp" id="g-permits">
+    <summary><h2>Who may take water<span class="fil" lang="fil">Sino ang may permit na kumuha ng tubig?</span></h2><span class="grp-say" data-draw="g3"></span></summary>
+    <div class="grp-in one">
+    <section class="pg-card" id="uses">
+      <h2 class="pg-h2">Water <button type="button" class="term" data-term="permit">permits</button> by use, <span data-draw="isle-4">—</span></h2>
+      <p class="pg-sub">What users may take from rivers and lakes, in m³ a second, from a 2023 World Bank paper. Tap a use to show where it is on the map.</p>
+      <div class="wl-en" data-draw="uses" style="min-height:208px"></div>
+      <p class="wl-cap" style="margin-left:0">The paper doesn’t date its permit table, and its totals are closest to PSA’s for 2016.</p>
+    </section>
+    </div>
+  </details>
+
+  <details class="grp" id="g-years">
+    <summary><h2>The years in charts<span class="fil" lang="fil">Ang mga taon sa mga tsart</span></h2><span class="grp-say">What was taken, spent and earned, from 2015 to the 2026 estimate.</span></summary>
+    <div class="grp-in">
+    <section class="pg-card" id="yearly">
+      <h2 class="pg-h2">What the water was taken for</h2>
+      <p class="pg-sub">Billion m³ a year. The faded 2026 bar is the estimate. Tap a year here, or in the water stress and spending charts, and all three follow. In 2025, mining, factories and construction took <b data-draw="w-fac">—</b> more than the year before, the fastest growth of any user.</p>
+      <div class="wl-step"><button type="button" id="yr-prev" aria-label="The year before">‹</button><b data-draw="yp-year" aria-live="polite">—</b><button type="button" id="yr-next" aria-label="The year after">›</button><span class="pg-lab" data-pickest="yes">estimate</span><span class="pg-lab" data-pickest="no" hidden>PSA figures</span></div>
+      <div class="wl-stats">
+        <div><div class="wl-lab">All water, billion m³</div><div class="wl-num" data-draw="yp-total">—</div></div>
+        <div><div class="wl-lab">Without hydropower</div><div class="wl-num" data-draw="yp-used">—</div></div>
+        <div><div class="wl-lab">Piped by utilities</div><div class="wl-num" data-draw="yp-tap">—</div></div>
+        <div><div class="wl-lab">Water stress</div><div class="wl-num" data-draw="yp-stress">—</div></div>
+        <div><div class="wl-lab">Spent, ₱ billion</div><div class="wl-num" data-draw="yp-spend">—</div></div>
       </div>
-    </div>
-  </section>
-
-  <section class="pg-card" id="losses-card" data-isle="all luz">
-    <h2 class="pg-h2">How much water Metro Manila’s utilities lose</h2>
-    <p class="pg-sub">Share lost in the pipes or never billed, at the end of 2025. Nationwide, utilities lost or never billed <b data-draw="n-lost">—</b> billion m³ that year, up from <b data-draw="n-lost16">—</b> billion in 2016.</p>
-    <div class="pg-chart" data-draw="lostbars" style="min-height:92px"></div>
-    <div class="pg-tw">
-      <table class="pg-tbl">
-        <thead><tr><th>Utility</th><th>Billed Jan–Sep 2026, million m³</th></tr></thead>
-        <tbody data-draw="util-rows"></tbody>
-      </table>
-    </div>
-    <h3 class="wl-h3">What if they lost less?</h3>
-    <p class="pg-sub">Move the sliders to try a different loss rate. They start with Maynilad at 20% as an example.</p>
-    <div class="wl-sl"><label for="wi-may">Maynilad</label><span><b data-draw="wi-may-v">—</b>, now <span data-draw="wi-may-now">—</span></span><input class="wl-range" id="wi-may" type="range" min="5" max="45" step="0.1" value="20"></div>
-    <div class="wl-sl"><label for="wi-mw">Manila Water</label><span><b data-draw="wi-mw-v">—</b>, now <span data-draw="wi-mw-now">—</span></span><input class="wl-range" id="wi-mw" type="range" min="5" max="45" step="0.1" value="13.6"></div>
-    <div style="margin-top:10px"><span class="wl-big wl-litres" data-draw="wi-total">—</span><span>million litres a day</span></div>
-    <p class="pg-sub" data-wi="more">That is extra water for customers, enough for about <b data-draw="wi-people">—</b> people at <b data-draw="un-hi">—</b> litres each a day.</p>
-    <p class="pg-sub" data-wi="less" hidden>That is water customers would no longer get.</p>
-    <p class="pg-sub" data-wi="same" hidden>These are today’s rates, so nothing changes.</p>
-    <div class="pg-chart" data-draw="wi-bars" style="min-height:138px"></div>
-    <div class="wl-ctl"><button type="button" id="wi-reset">Back to today’s rates</button></div>
-    <p class="wl-cap" style="margin-left:0">A rough guide. It takes the loss rates from the end of 2025 and the water billed now. Some lost water is used but never billed, so not all of it would become new supply.</p>
-  </section>
-
-  <section class="pg-card" id="yearly">
-    <h2 class="pg-h2">What the water was taken for</h2>
-    <p class="pg-sub">Billion m³ a year. The faded 2026 bar is the estimate. Tap a year here, or in the water stress and spending charts, and all three follow. In 2025, mining, factories and construction took <b data-draw="w-fac">—</b> more than the year before, the fastest growth of any user.</p>
-    <div class="wl-step"><button type="button" id="yr-prev" aria-label="The year before">‹</button><b data-draw="yp-year" aria-live="polite">—</b><button type="button" id="yr-next" aria-label="The year after">›</button><span class="pg-lab" data-pickest="yes">estimate</span><span class="pg-lab" data-pickest="no" hidden>PSA figures</span></div>
-    <div class="wl-stats">
-      <div><div class="wl-lab">All water, billion m³</div><div class="wl-num" data-draw="yp-total">—</div></div>
-      <div><div class="wl-lab">Without hydropower</div><div class="wl-num" data-draw="yp-used">—</div></div>
-      <div><div class="wl-lab">Piped by utilities</div><div class="wl-num" data-draw="yp-tap">—</div></div>
-      <div><div class="wl-lab">Water stress</div><div class="wl-num" data-draw="yp-stress">—</div></div>
-      <div><div class="wl-lab">Spent, ₱ billion</div><div class="wl-num" data-draw="yp-spend">—</div></div>
-    </div>
-    <div class="pg-chart" data-draw="yearchart" style="min-height:270px"></div>
-    <div class="pg-leg"><span class="k-p">Hydropower and steam plants</span><span class="k-d">Taken directly by other users</span><span class="k-t">Piped by utilities</span></div>
-  </section>
-
-  <div class="pg-grid2">
+      <div class="pg-chart" data-draw="yearchart" style="min-height:270px"></div>
+      <div class="pg-leg"><span class="k-p">Hydropower and steam plants</span><span class="k-d">Taken directly by other users</span><span class="k-t">Piped by utilities</span></div>
+    </section>
+    <div class="pair">
     <section class="pg-card" id="stress">
-      <h2 class="pg-h2">Water stress</h2>
-      <p class="pg-sub">Fresh water withdrawn, as a share of what is available after rivers keep what they need. The FAO counts 25 to 50% as low stress. 2026 is an estimate.</p>
+      <h2 class="pg-h2"><button type="button" class="term" data-term="stress">Water stress</button></h2>
+      <p class="pg-sub">Fresh water withdrawn, as a share of what is available. The FAO counts 25 to 50% as low stress. 2026 is an estimate.</p>
       <div class="pg-chart" data-draw="stresschart" style="min-height:230px"></div>
     </section>
+    <section class="pg-card" id="spending">
+      <h2 class="pg-h2">What the country spends on water</h2>
+      <p class="pg-sub">₱ billion a year, with 2026 estimated. Homes paid <b>₱<span data-draw="s-home">—</span></b> billion in 2025, against <b>₱<span data-draw="s-home24">—</span></b> billion in 2024.</p>
+      <div class="pg-chart" data-draw="spendchart" style="min-height:230px"></div>
+    </section>
+    </div>
     <section class="pg-card" id="who">
       <h2 class="pg-h2">Who takes the water, 2026 estimate</h2>
       <p class="pg-sub">Billion m³, and share of all water. Farms, industry and services keep their 2025 proportions, since PSA has no newer split.</p>
@@ -332,36 +368,44 @@
       <p class="pg-sub">Billion m³, and share of all water utilities deliver. The shares are PSA’s for 2025.</p>
       <div class="pg-chart" data-draw="pipedchart" style="min-height:230px"></div>
     </section>
-    <section class="pg-card" id="bill">
-      <h2 class="pg-h2">Check your own water use</h2>
-      <p class="pg-sub">Slide or type the cubic metres on your last monthly bill. The starting numbers are only an example.</p>
-      <div class="pg-form">
-        <label>Water used, m³ a month<input type="number" inputmode="decimal" id="in-m3" min="0" max="1000" step="any" value="20"><input class="wl-range wl-plain" type="range" id="sl-m3" min="1" max="80" step="1" value="20" aria-label="Water used, m³ a month"></label>
-        <label>People at home<input type="number" inputmode="numeric" id="in-people" min="1" max="50" step="1" value="4"><input class="wl-range wl-plain" type="range" id="sl-people" min="1" max="12" step="1" value="4" aria-label="People at home"></label>
-      </div>
-      <div style="margin-top:14px"><span class="wl-big wl-litres" data-draw="b-litres">—</span><span>litres a person a day</span></div>
-      <div class="pg-chart" data-draw="b-scale" style="min-height:84px"></div>
-      <p class="pg-sub">The UN says countries should aim for at least <b data-draw="un-lo">—</b> to <b data-draw="un-hi">—</b> litres. The average Maynilad connection, businesses included, was billed <b data-draw="b-avg">—</b> m³ a month in 2025.</p>
-    </section>
-    <section class="pg-card" id="spending">
-      <h2 class="pg-h2">What the country spends on water</h2>
-      <p class="pg-sub">₱ billion a year, with 2026 estimated. Homes paid <b>₱<span data-draw="s-home">—</span></b> billion in 2025, against <b>₱<span data-draw="s-home24">—</span></b> billion in 2024.</p>
-      <div class="pg-chart" data-draw="spendchart" style="min-height:230px"></div>
-    </section>
     <section class="pg-card" id="value">
       <h2 class="pg-h2">What each cubic metre earns</h2>
       <p class="pg-sub">₱ of economic output for each m³ of water used.</p>
-      <div class="pg-tw">
-        <table class="pg-tbl">
-          <thead><tr><th>Sector</th><th>2024</th><th>2025</th><th>Change</th></tr></thead>
-          <tbody data-draw="value-rows"></tbody>
-        </table>
+      <div class="pg-tw"><table class="pg-tbl">
+        <thead><tr><th>Sector</th><th>2024</th><th>2025</th><th>Change</th></tr></thead>
+        <tbody data-draw="value-rows"></tbody>
+      </table></div>
+    </section>
+    <section class="pg-card" id="year2026">
+      <h2 class="pg-h2">Whole country, 2026 estimate</h2>
+      <p class="pg-sub">Compared with PSA’s reported totals for 2025.</p>
+      <div class="wl-stats">
+        <div><div class="wl-lab">All water, billion m³</div><div class="wl-num" data-draw="k-total">—</div><div class="pg-chg"><span data-draw="k-total-c">—</span> vs 2025</div></div>
+        <div><div class="wl-lab">Without hydropower</div><div class="wl-num" data-draw="k-used">—</div><div class="pg-chg"><span data-draw="k-used-c">—</span> vs 2025</div></div>
+        <div><div class="wl-lab">Piped by utilities</div><div class="wl-num" data-draw="k-tap">—</div><div class="pg-chg"><span data-draw="k-tap-c">—</span> vs 2025</div></div>
+        <div><div class="wl-lab">Spent, ₱ billion</div><div class="wl-num" data-draw="k-spend">—</div><div class="pg-chg"><span data-draw="k-spend-c">—</span> vs 2025</div></div>
       </div>
     </section>
-  </div>
+    </div>
+  </details>
 
-  <section class="pg-card" id="official">
-    <h2 class="pg-h2">Go to the official sources</h2>
+  <details class="grp" id="g-method">
+    <summary><h2>How good the 2026 estimate is<span class="fil" lang="fil">Gaano katumpak ang tantiya?</span></h2><span class="grp-say" data-draw="g5"></span></summary>
+    <div class="grp-in one">
+    <section class="pg-card" id="method">
+      <h2 class="pg-h2">How it was tested</h2>
+      <p class="pg-sub">Each figure takes PSA’s 2025 number and adds the typical (median) yearly growth since 2015. The same method was then tested on each year from 2019 to 2025, using only the years before it.</p>
+      <div class="pg-tw"><table class="pg-tbl">
+        <thead><tr><th>Figure</th><th>2026</th><th>Growth used</th><th>Average miss</th><th>Worst miss</th></tr></thead>
+        <tbody data-draw="method-rows"></tbody>
+      </table></div>
+      <p class="pg-sub" style="margin-top:12px">The worst miss for all water was 2025, when PSA’s total jumped more than usual. PSA’s numbers follow permits, so they won’t show this year’s El Niño drought. The water actually used for hydropower and irrigation in 2026 was probably lower.</p>
+    </section>
+    </div>
+  </details>
+
+<section class="pg-card" id="official">
+    <h2 class="pg-h2">Go to the official sources<span class="fil" lang="fil">Mga opisyal na pinagkunan</span></h2>
     <div class="wl-src">
       <div><h3>PSA</h3><ul>
         <li><a href="https://psa.gov.ph/content/countrys-water-use-efficiency-declined-php-22148-cubic-meter-2025" target="_blank" rel="noopener">Water Accounts, 2016 to 2025</a></li>
@@ -384,10 +428,21 @@
     </div>
   </section>
 
-  <section class="pg-card" id="credits">
-    <h2 class="pg-h2">Credits and terms</h2>
-    <p class="pg-sub">This is a free, noncommercial page. The credits below also say what was changed.</p>
-    <dl class="pg-cred">
+  </main>
+  <footer class="pg-foot" id="notes">
+    <div class="alam"><p><b lang="fil">May kulang o mali ba?</b> Something missing or wrong? <a href="https://github.com/CopperDust-cell/ph-water-dashboard/issues" target="_blank" rel="noopener">Say so on GitHub</a>. For electricity, see the <a href="https://copperdust-cell.github.io/ph-grid-dashboard/" target="_blank" rel="noopener">Philippine Grid dashboard</a>.</p></div>
+    <p>A free, independent page, not a publication of PSA, PAGASA, NWRB, MWSS, the World Bank or the utilities.</p>
+    <details class="wl-how" id="patterns"><summary>The patterns on this page</summary>
+    <p>Each island group has a pattern, inspired by the work of Filipino weavers and boatbuilders. They were drawn for this page’s sister, the Philippine Grid dashboard.</p>
+    <ul class="swatches">
+      <li><i class="h-luz"></i><span><b>Luzon: binakol</b>A whirlwind weave from Ilocos and Abra. Its dizzying squares were said to confuse and drive away bad spirits.</span></li>
+      <li><i class="h-vis"></i><span><b>Visayas: banig</b>A sleeping mat handwoven from dyed strips. Basey, in Samar, is known for banig made of tikog, a local reed.</span></li>
+      <li><i class="h-min"></i><span><b>Mindanao: vinta</b>A boat with bright striped sails, made by the Sama-Bajau, Tausug and Yakan peoples of the Sulu Archipelago and nearby coasts.</span></li>
+    </ul>
+    <p>The star beside the title is a <span lang="fil">parol</span>, a Christmas lantern. It appears from September to early January. The big sign borrows its look from jeepney route boards.</p>
+    </details>
+    <details class="wl-how" id="credits"><summary>Where every figure comes from, and its terms</summary>
+<dl class="pg-cred">
       <dt>National water use, spending and water stress</dt>
       <dd>Philippine Statistics Authority (PSA), <a href="https://psa.gov.ph/content/countrys-water-use-efficiency-declined-php-22148-cubic-meter-2025" target="_blank" rel="noopener">Water Accounts of the Philippines</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> and <a href="https://psa.gov.ph/terms-use" target="_blank" rel="noopener">PSA’s terms of use</a>. PSA explains its figures in its <a href="https://psa.gov.ph/content/technical-notes-water-accounts-philippines-flow-accounts-2016-2025" target="_blank" rel="noopener">technical notes</a>. <b>Changes:</b> the 2026 estimates, the split by island, “without hydropower” before 2023 and the percentage changes were worked out for this page. They are not PSA figures, and PSA does not endorse this page.</dd>
       <dt>Water permits by use and region</dt>
@@ -398,18 +453,45 @@
       <dd>Company filings, water district reports and news stories. Each one is linked beside its figure or in the list above. The daily and 2026 totals were worked out from them for this page.</dd>
       <dt>Map and charts</dt>
       <dd>Map outline from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, public domain. Charts drawn with <a href="https://d3js.org/" target="_blank" rel="noopener">D3</a>, ISC license.</dd>
+      <dt>Rain forecast</dt>
+      <dd>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> and its free, non-commercial terms. <b>Changes:</b> the daily rain was added up over seven days. Your browser asks Open-Meteo for it, so Open-Meteo sees your internet address.</dd>
+      <dt>Look and lettering</dt>
+      <dd>The design and patterns come from the <a href="https://github.com/CopperDust-cell/ph-grid-dashboard" target="_blank" rel="noopener">Philippine Grid dashboard</a>, by the same author. The sign lettering is <a href="https://www.npmjs.com/package/@fontsource/lilita-one" target="_blank" rel="noopener">Lilita One</a>, SIL Open Font License 1.1.</dd>
       <dt>Code</dt>
       <dd>© 2026 Aldrich Fenix, <a href="https://github.com/CopperDust-cell/ph-water-dashboard" target="_blank" rel="noopener">on GitHub</a> under the MIT license. That license covers the code only. The data keeps the terms above.</dd>
     </dl>
-  </section>
-
-  <footer class="pg-foot" id="notes">
-    <p>The 2026 figures are this page’s own estimates. It is an independent page, not a publication of PSA, PAGASA, NWRB, MWSS or the utilities. “Without hydropower” is PSA’s total freshwater withdrawal, reported for 2023 to 2025. Earlier years are worked back from PSA’s water stress figures, so they can be off by about 0.2 billion m³. The 2015 figures are from PSA’s previous edition.</p>
+    <p>The 2026 figures are this page’s own estimates. “Without hydropower” is PSA’s total freshwater withdrawal, reported for 2023 to 2025. Earlier years are worked back from PSA’s water stress figures, so they can be off by about 0.2 billion m³. The 2015 figures are from PSA’s previous edition.</p>
     <p>Island consumption leaves out Manila Water’s Estate Water, which serves property projects in several places, and its bulk water for Metro Cebu, which the Cebu district already counts. Each utility shows its newest report found, so the periods differ.</p>
     <p>The island split of all water is an estimate. The World Bank paper doesn’t date its permit table, and its totals are closest to PSA’s for 2016. Its 12 water regions were grouped into Luzon (with Mindoro, Palawan and Bicol), Visayas and Mindanao for this page.</p>
-    <p>The Inquirer article on lost water also calls it half of all water distributed. That share doesn’t match PSA’s totals, so it is left out. Dam, utility and permit positions on the map are approximate.</p>
+    <p>The Inquirer article on lost water also calls it half of all water distributed. That share doesn’t match PSA’s totals, so it is left out. Dam, utility, project and permit positions on the map are approximate.</p>
+  
+    </details>
   </footer>
+
+  <div class="word" id="word" role="dialog" aria-labelledby="word-name" hidden><h3 id="word-name"></h3><p id="word-text"></p><button type="button" id="word-close">Close</button></div>
+  <button type="button" class="ch-open" id="chat-open" aria-expanded="false" aria-controls="chat" aria-label="Ask about this page" hidden><span class="full">Ask about this page</span><span class="mini">Ask</span></button>
+  <section class="ch" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+    <header class="ch-top"><h2 id="chat-title" tabindex="-1">Ask about this page</h2><button type="button" id="chat-close">Close</button></header>
+    <div class="ch-log" id="chat-log" role="log" aria-live="polite">
+      <div class="ch-msg page"><p>Ask in English or Taglish. I look up answers in this page’s own data, so I’m not AI. Your questions stay in your browser.</p>
+        <div class="ch-acts"><button type="button" data-ask>How full is Angat Dam?</button><button type="button" data-ask>Who supplies water in Pasig?</button><button type="button" data-ask>Is this real time?</button><button type="button" data-ask>New water projects in Visayas</button><button type="button" data-ask>Where does the data come from?</button></div></div>
+    </div>
+    <form class="ch-form" id="chat-form"><label for="chat-q">Your question</label><div class="ch-sug" id="chat-sug" hidden></div><div class="ch-row"><input id="chat-q" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Type a question"><button type="submit">Ask</button></div></form>
+  </section>
 </div>
-</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous" onerror="document.getElementById('load-msg').hidden=false"></script>
+<script src="js/geo.js?v=20261231c"></script>
+<script src="js/dash.js?v=20261231c"></script>
+<script src="js/calc.js?v=20261231c"></script>
+<script src="js/page.js?v=20261231c"></script>
+<script src="js/charts.js?v=20261231c"></script>
+<script src="js/map.js?v=20261231c"></script>
+<script src="js/explore.js?v=20261231c"></script>
+<script src="js/wall.js?v=20261231c"></script>
+<script src="js/friendly.js?v=20261231c"></script>
+<script src="js/kultura.js?v=20261231c"></script>
+<script src="js/rain.js?v=20261231c"></script>
+<script src="js/chat.js?v=20261231c"></script>
 </body>
 </html>
