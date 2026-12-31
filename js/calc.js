@@ -1,7 +1,5 @@
-// Every figure the page works out from the data files.
-import {dash} from './dash.js';
-
-export const GROUPS = [['Luzon', 'luz'], ['Visayas', 'vis'], ['Mindanao', 'min']];
+/* Every figure the page works out from the data files. Needs dash.js. */
+const GROUPS = [['Luzon', 'luz'], ['Visayas', 'vis'], ['Mindanao', 'min']];
 
 dash.calc('reported', {inputs: ['psa_years', 'refs'], title: 'PSA water use by year, billion m³',
   description: 'Total and piped water as PSA reports them. Used is PSA’s freshwater withdrawal where published, otherwise water stress times available water. Power is total minus used.',
@@ -61,7 +59,7 @@ dash.calc('groupfacts', {inputs: ['permits'], title: 'Water permits by island gr
 dash.calc('losswater', {inputs: ['utilities', 'islanduse'], title: 'Water lost by Metro Manila’s utilities, million litres a day', description: 'Water put into the pipes is today’s billed pace divided by the share that gets billed.',
   fn: (utilities, islanduse) => utilities.map((u) => { const b = (islanduse || []).find((r) => r.utility === u.utility); return b ? {utility: u.utility, now_pct: u.lost_pct, billed_ml: b.ml_day, put_in_ml: b.ml_day / (1 - u.lost_pct / 100)} : null; }).filter(Boolean)});
 
-export const USES = [['Power', 'power_m3s'], ['Irrigation', 'irrigation_m3s'], ['Municipal', 'municipal_m3s'], ['Industrial', 'industrial_m3s'], ['Recreation', 'recreation_m3s']];
+const USES = [['Power', 'power_m3s'], ['Irrigation', 'irrigation_m3s'], ['Municipal', 'municipal_m3s'], ['Industrial', 'industrial_m3s'], ['Recreation', 'recreation_m3s']];
 dash.calc('use_types', {inputs: ['permits'], title: 'Water permits by use and island', description: 'The World Bank paper’s regions added up for each use, with each use’s share of all surface water permits there.',
   fn: (permits) => [['all', ''], ['luz', 'Luzon'], ['vis', 'Visayas'], ['min', 'Mindanao']].flatMap(([isle, g]) => {
     const keys = {Power: 'power_m3s', Irrigation: 'irrigation_m3s', Municipal: 'municipal_m3s', Industrial: 'industrial_m3s', Recreation: 'recreation_m3s'};
