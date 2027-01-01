@@ -41,10 +41,18 @@ The MIT license in this repository covers the code only. The files in `data/` ke
 - **Terms:** data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The free service is for [noncommercial use only](https://open-meteo.com/en/terms), with fewer than 10,000 requests a day.
 - **Changes:** daily rain is added up over seven days.
 
+## Sea life
+
+- **Files:** the facts in `js/dagat.js` and the places in `js/map.js`. Each one names its source and links to it on the page.
+- **Sources:** the environment department (DENR), the [BMB bulletin on marine turtles](https://bmb.gov.ph/wp-content/uploads/2024/01/tb2020-05.pdf), LAMAVE, WWF Philippines through news reports, the Important Shark and Ray Areas project, Divers Alert Network and news stories
+- **Maynilad's sewerage and sanitation coverage:** [Daily Tribune, November 2026](https://tribune.net.ph/2026/11/05/maynilad-net-income-climbs-102-to-p126b)
+- **Terms:** no open license found for most of them. Only facts were taken, not text or images. Places are approximate.
+
 ## Look and lettering
 
-- **Design and weave patterns:** from the [Philippine Grid dashboard](https://github.com/CopperDust-cell/ph-grid-dashboard), by the same author
-- **Sign lettering:** [Lilita One](https://www.npmjs.com/package/@fontsource/lilita-one), SIL Open Font License 1.1, loaded from jsDelivr
+- **Sea animals, lagoon and sea floor:** drawn in code for this page, and covered by the MIT license like the rest of the code
+- **Layout:** shared with the [Philippine Grid dashboard](https://github.com/CopperDust-cell/ph-grid-dashboard), by the same author
+- **Large lettering:** [Bagel Fat One](https://www.npmjs.com/package/@fontsource/bagel-fat-one), SIL Open Font License 1.1, loaded from jsDelivr
 
 ## Map and guidance
 

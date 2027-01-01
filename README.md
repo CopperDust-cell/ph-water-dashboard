@@ -10,13 +10,15 @@ Designed by Aldrich Fenix and assisted by Claude Code. This is an independent, n
 
 - **Tap water now:** an estimate of what customers of the main utilities have used so far today
 - **All water now** and **By year:** water taken by every user, from PSA's accounts for 2015 to 2025 and an estimate for 2026
-- **A map** with four layers: dam levels, utilities, planned projects and water permits. Search for a town to see which utility supplies it.
+- **A map** with five layers: dam levels, utilities, planned projects, water permits and sea life. Search for a town to see which utility supplies it.
 - **Dam levels** in a tank, the Angat Dam chart, and the rain expected at each dam over the next seven days
 - **More details:** who supplies the water, new projects, permits, the years in charts, and how good the 2026 estimate is
 
 A sign near the top says how full Angat Dam is, in Filipino and English. Words with a dotted line explain themselves when tapped, and **Ask about this page** looks up answers in the page's own data. It isn't AI, and questions stay in the browser. **Share** gives a link that opens on the same island, tab, year and dam.
 
-The design matches its sister page, the [Philippine Grid dashboard](https://github.com/CopperDust-cell/ph-grid-dashboard).
+The header is a lagoon with a **pawikan** (sea turtle) that swims to wherever you tap. Its light follows the time in Manila, and picking an island group brings in another animal: the butanding for Luzon, the lawihan for Visayas and the dugong for Mindanao. **Life in the sea** has sourced facts about all four, and the map shows six places to meet them. The sea can be stopped with one button, and it starts still on devices set to reduce motion.
+
+The layout is shared with its sister page, the [Philippine Grid dashboard](https://github.com/CopperDust-cell/ph-grid-dashboard).
 
 The "now" figures are not metered. They spread a daily or yearly estimate evenly through the day.
 
@@ -51,7 +53,9 @@ Then open http://localhost:8000. There is nothing to build or install.
 | `js/explore.js` | Search, the details card, map filters and the section bar |
 | `js/wall.js` | Headline figures, the tabbed panel and the short notes |
 | `js/friendly.js` | The plain answer, word explanations, help and larger text |
-| `js/kultura.js` | The greeting, the Filipino answer and the weave patterns |
+| `js/kultura.js` | The greeting and the Filipino answer |
+| `js/hayop.js` | The sea animals, drawn in code, and how they swim |
+| `js/dagat.js` | The lagoon, the sea life section, the dam banner's water and the sea floor |
 | `js/rain.js` | The rain forecast |
 | `js/chat.js` | "Ask about this page" |
 | `scripts/build_latest.py` | Checks new figures and writes `data/latest.json` |
