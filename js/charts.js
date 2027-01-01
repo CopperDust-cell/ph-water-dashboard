@@ -14,7 +14,7 @@ dash.draw('dam-gauge', {
       el.replaceChildren(); made.w = W;
       const svg = svgIn(el, W, H, ''); made.svg = svg;
       svg.append('clipPath').attr('id', 'tank-clip').append('rect').attr('x', 1).attr('y', top).attr('width', T).attr('height', bot - top).attr('rx', 10);
-      svg.append('rect').attr('x', 1).attr('y', top).attr('width', T).attr('height', bot - top).attr('rx', 10).style('fill', '#052229').style('stroke', '#458593').style('stroke-width', 1.5);
+      svg.append('rect').attr('x', 1).attr('y', top).attr('width', T).attr('height', bot - top).attr('rx', 10).style('fill', '#03203a').style('stroke', '#4690b8').style('stroke-width', 1.5);
       made.water = svg.append('g').attr('clip-path', 'url(#tank-clip)').append('g').attr('transform', `translate(0,${bot})`);
       const wave = d3.range(0, T + 121, 5).map((x) => [x, 3 * Math.sin(x / 60 * 2 * Math.PI)]);
       made.water.append('path').attr('class', 'wl-wave').attr('d', d3.line()(wave) + `V${H * 2}H0Z`).style('fill', C.tap).style('fill-opacity', .8);
