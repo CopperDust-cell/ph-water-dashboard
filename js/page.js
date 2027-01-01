@@ -215,7 +215,7 @@ dash.draw('wi-people', (el) => { const v = freed(), g = rowsOf('refs'); if (v ==
 dash.draw('wi-bars', (el) => {
   const v = freed(), g = rowsOf('projects'); el.replaceChildren(); if (v == null || !g) { el.textContent = '—'; return; }
   const rows = [{n: 'Your change', v: Math.max(0, v), you: true}, ...g.filter((r) => r.status === 'building' && r.island_group === 'Luzon').sort((a, b) => b.ml_day - a.ml_day).slice(0, 2).map((r) => ({n: r.project + ', being built', v: r.ml_day}))];
-  hbars(el, rows, {max: Math.max(600, d3.max(rows, (d) => d.v)), valueWidth: 120, name: (d) => d.n, value: (d) => d.v, color: (d) => d.you ? 'var(--flow)' : '#7ba5ab', text: (d) => f0(d.v) + ' ML',
+  hbars(el, rows, {max: Math.max(600, d3.max(rows, (d) => d.v)), valueWidth: 120, name: (d) => d.n, value: (d) => d.v, color: (d) => d.you ? 'var(--flow)' : '#85adc6', text: (d) => f0(d.v) + ' ML',
     aria: 'Million litres a day: ' + rows.map((d) => d.n + ' ' + f0(d.v)).join(', '), tip: (d) => [[null, 'A day', f0(d.v) + ' million litres']]});
 });
 function tick(name, on) { if (on) state.ticks.add(name); else state.ticks.delete(name); controls(); ['pk-ml', 'pk-n', 'pk-pct', 'plan-rows'].forEach((n) => dash.draw(n)); }

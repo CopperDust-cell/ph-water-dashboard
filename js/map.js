@@ -1,12 +1,21 @@
 /* The map: islands with dams, utilities, planned projects or water permits, and zoom. Needs page.js.
    explore.js sets mapView.onPick and uses mapView.fly, by and reset. */
-const TINT = {L: '#2a6f63', V: '#2f8068', M: '#3d7a5c', O: '#1d4650'}, LAND = {luz: 'L', vis: 'V', min: 'M'}, ISLAND = {L: 'luz', V: 'vis', M: 'min'}, ISLE = {Luzon: 'luz', Visayas: 'vis', Mindanao: 'min'};
+const TINT = {L: '#3f7d55', V: '#4c8d5e', M: '#3b7453', O: '#2a5b62'}, LAND = {luz: 'L', vis: 'V', min: 'M'}, ISLAND = {L: 'luz', V: 'vis', M: 'min'}, ISLE = {Luzon: 'luz', Visayas: 'vis', Mindanao: 'min'};
 const BOX = {all: [[116.9, 4.9], [127.0, 19.2]], luz: [[119.4, 12.2], [124.6, 19.2]], vis: [[121.6, 8.75], [126.0, 12.8]], min: [[121.6, 5.3], [126.8, 10.05]]};
 const TOWNS = {
   luz: [['Laoag', 120.50, 18.2, 1], ['Naga', 123.3, 13.72, 0], ['Tuguegarao', 121.83, 17.61, 0]],
   vis: [['Panay', 122.42, 11.28, 2], ['Negros', 122.72, 9.72, 2], ['Bohol', 124.2, 9.86, 2], ['Leyte', 124.93, 10.75, 0], ['Samar', 125.25, 11.98, 2]],
   min: [['Zamboanga', 122.18, 6.86, 0], ['Cagayan de Oro', 124.6, 8.62, 2], ['Butuan', 125.62, 9.05, 0], ['General Santos', 125.02, 6.32, 1]]
 };
+// well-known places to meet sea animals, placed roughly. Facts about each animal are in dagat.js.
+const PLACES = [
+  ['pawikan', 'Morong, Bataan', 14.68, 120.2, 'luz', 'Olive ridley, green and hawksbill turtles nest here.', 'From October, for about five months', 'Daily Tribune', 'https://tribune.net.ph/2026/02/24/aboitizpower-partners-release-336-olive-ridley-hatchlings-in-morong-bataan'],
+  ['pawikan', 'Apo Island, Negros Oriental', 9.07, 123.27, 'vis', 'Green turtles graze in the shallows beside a marine sanctuary.', null, 'The New York Times, in the NZ Herald', 'https://nzherald.co.nz/world/this-sea-turtle-sanctuary-has-survived-40-years-climate-change-may-kill-it/BDA5RPQVDBCLRM2TGK6JWGOXZE'],
+  ['pawikan', 'Turtle Islands, Tawi-Tawi', 6.12, 118.3, 'min', 'A major nesting ground for green and hawksbill turtles in Southeast Asia.', null, 'DENR', 'https://denr.gov.ph/?p=5547'],
+  ['butanding', 'Donsol, Sorsogon', 12.78, 123.55, 'luz', 'Whale sharks come here to feed on plankton.', 'December to May', 'VERA Files', 'https://verafiles.org/?p=11965'],
+  ['lawihan', 'Malapascua, Cebu', 11.42, 123.98, 'vis', 'Thresher sharks visit two nearby shoals to be cleaned by small fish.', 'Most mornings', 'Divers Alert Network', 'https://dan.org/?p=50334'],
+  ['dugong', 'Malita, Davao Occidental', 6.38, 125.72, 'min', 'One of five priority sites for protecting dugongs in the country.', null, 'BusinessMirror', 'https://businessmirror.com.ph/2022/04/24/saving-the-mysterious-sea-cows/']
+].map(([hayop_, place, lat, lon, isle, what, when, source, url]) => ({hayop: hayop_, place, lat, lon, isle, what, when, source, url, title: {pawikan: 'Pawikan', butanding: 'Butanding', lawihan: 'Lawihan', dugong: 'Dugong'}[hayop_]}));
 // roughly the middle of each utility's area
 const SERVES = {maynilad: [14.46, 120.95], 'manila-water-east': [14.62, 121.13], 'laguna-water': [14.27, 121.09], 'clark-water': [15.19, 120.55], 'boracay-water': [11.97, 121.93], mcwd: [10.33, 123.9], dcwd: [7.1, 125.6]};
 const SHORT = {mcwd: 'Metro Cebu', dcwd: 'Davao City', 'laguna-water': 'Laguna Water', 'clark-water': 'Clark Water', 'boracay-water': 'Boracay Water'};
@@ -26,7 +35,8 @@ function spots() {
     ...dams.map((r) => ({layer: 'dams', id: r.dam, name: r.dam, label: r.dam + (r.gap_m == null ? '' : ' ' + signed(r.gap_m, f1) + ' m'), lat: r.lat, lon: r.lon, isle: HOME(r), size: r.dam === 'Angat' ? 1e4 : r.normal_high_m || 1, r})),
     ...taps.map((r) => ({layer: 'taps', id: r.id, name: r.utility, label: (SHORT[r.id] || r.utility) + ' ' + f0(r.ml_day) + ' ML', lat: SERVES[r.id][0], lon: SERVES[r.id][1], isle: ISLE[r.island_group], size: r.ml_day, r})),
     ...projects.map((r) => ({layer: 'projects', id: r.project, name: r.project, label: r.project.replace(/ \(.*\)$/, '') + ' ' + fml(r.ml_day) + ' ML', lat: r.lat, lon: r.lon, isle: ISLE[r.island_group], size: r.ml_day, r})),
-    ...permits.map((r) => ({layer: 'permits', id: r.region, name: r.region, label: r.region, lat: r.lat, lon: r.lon, isle: ISLE[r.island_group], size: USES.reduce((a, [, k]) => a + (r[k] || 0), 0), r}))
+    ...permits.map((r) => ({layer: 'permits', id: r.region, name: r.region, label: r.region, lat: r.lat, lon: r.lon, isle: ISLE[r.island_group], size: USES.reduce((a, [, k]) => a + (r[k] || 0), 0), r})),
+    ...PLACES.map((r, i) => ({layer: 'sea', id: 'sea' + i, name: r.title + ', ' + r.place, label: r.title, lat: r.lat, lon: r.lon, isle: r.isle, size: 9 - i, r}))
   ];
   return spotsAll;
 }
@@ -36,20 +46,22 @@ const onMap = (s) => s.lat != null && s.layer === state.layer && (s.layer !== 'd
 function buildMap(el, old) {
   el.replaceChildren();
   const isle = state.isle, all = isle === 'all', W = Math.max(280, el.clientWidth), proj = d3.geoMercator().center([122.05, 12.25]).scale(1).translate([0, 0]);
-  const [lo, hi] = BOX[isle], a = proj(lo), b = proj(hi), k = W / (b[0] - a[0]), H = Math.round((a[1] - b[1]) * k); proj.scale(k).translate([-a[0] * k, -b[1] * k]);
+  const [lo, hi] = state.layer === 'sea' && isle === 'min' ? [[117.3, 4.4], [127.8, 11.9]] : BOX[isle], a = proj(lo), b = proj(hi), k = W / (b[0] - a[0]), H = Math.round((a[1] - b[1]) * k); proj.scale(k).translate([-a[0] * k, -b[1] * k]);
   const u = (W < 460 ? 1 : Math.min(1.3, W / 460)) * (document.documentElement.classList.contains('big') ? 1.14 : 1), here = (s) => all || s.isle === isle, layer = state.layer;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
   const geo = svg.append('g').attr('class', 'wl-geo');
-  geo.selectAll('path').data(window.PHGEO || []).join('path').attr('class', 'land').attr('d', ([, c]) => { let t = ''; for (let i = 0; i < c.length; i += 2) { const q = proj([c[i], c[i + 1]]); t += (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1); } return t + 'Z'; })
-    .style('fill', (d) => all || partOf(d) === LAND[isle] ? TINT[d[0] === 'O' ? 'O' : partOf(d)] : TINT.O).style('stroke', '#052229').style('stroke-width', .6);
+  const shore = ([, c]) => { let t = ''; for (let i = 0; i < c.length; i += 2) { const q = proj([c[i], c[i + 1]]); t += (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1); } return t + 'Z'; }, all_ = (window.PHGEO || []).map(shore).join('');
+  for (const [w, o] of [[15, .1], [8, .2], [3.4, .6]]) geo.append('path').attr('class', 'baybay').attr('d', all_).style('fill', 'none').style('stroke', '#37c4c6').style('stroke-opacity', o).style('stroke-width', w); // shallow water along the coast
+  geo.selectAll('path.land').data(window.PHGEO || []).join('path').attr('class', 'land').attr('d', shore)
+    .style('fill', (d) => all || partOf(d) === LAND[isle] ? TINT[d[0] === 'O' ? 'O' : partOf(d)] : TINT.O).style('stroke', '#03203a').style('stroke-width', .6);
   const st = spots().filter((s) => s.layer === layer && s.lat != null).sort((x, y) => y.size - x.size), at = new Map(st.map((s) => [s, proj([s.lon, s.lat])]));
-  svg.attr('aria-label', 'Map of ' + (all ? 'Luzon, Visayas and Mindanao' : NAMES[isle]) + ' with ' + {dams: 'dams, metres from normal high level: ', taps: 'water utilities, million litres a day: ', projects: 'planned water projects, million litres a day: ', permits: 'water permits by region: '}[layer] + st.filter(here).map((s) => s.label).join(', '));
+  svg.attr('aria-label', 'Map of ' + (all ? 'Luzon, Visayas and Mindanao' : NAMES[isle]) + ' with ' + {dams: 'dams, metres from normal high level: ', taps: 'water utilities, million litres a day: ', projects: 'planned water projects, million litres a day: ', permits: 'water permits by region: ', sea: 'places to meet sea animals: '}[layer] + st.filter(here).map((s) => s.label).join(', '));
   const top = Math.max(1, d3.max(spots().filter((s) => s.layer === 'permits'), (s) => s.size) || 1), disc = d3.scaleSqrt([0, top], [0, (all ? 27 : 36) * u]);
-  const area = (s) => ({dams: () => (all ? 70 : 130), taps: () => 60 + s.size * (all ? .16 : .3), projects: () => 55 + Math.min(1200, s.size) * (all ? .2 : .35), permits: () => Math.PI * Math.max(3, disc(permitOf(s))) ** 2}[layer]()) * (layer === 'permits' ? 1 : u * u);
-  const shape = (s) => d3.symbol({dams: d3.symbolCircle, taps: d3.symbolSquare, projects: d3.symbolDiamond, permits: d3.symbolCircle}[layer], area(s))(), hollow = (s) => layer === 'projects' && s.r.status === 'proposed';
-  const ink = (s) => layer === 'dams' ? tone(s.r) : layer === 'taps' ? OWNER[s.r.owner] : layer === 'projects' ? 'var(--flow)' : state.use ? TYPES[state.use][0] : '#8fe3f0';
-  const marks = svg.append('g').selectAll('path').data(st).join('path').attr('d', shape).style('fill', (s) => hollow(s) ? '#0a323c' : ink(s)).style('fill-opacity', layer === 'permits' ? .72 : (s) => hollow(s) ? .7 : 1).style('stroke', (s) => hollow(s) ? ink(s) : '#052229').style('stroke-width', (s) => hollow(s) ? 1.8 : 1.3);
-  const halo = (t, w) => t.style('paint-order', 'stroke').style('stroke', '#052229').style('stroke-width', w).style('stroke-linejoin', 'round').style('font-variant-numeric', 'tabular-nums');
+  const area = (s) => ({dams: () => (all ? 70 : 130), taps: () => 60 + s.size * (all ? .16 : .3), projects: () => 55 + Math.min(1200, s.size) * (all ? .2 : .35), permits: () => Math.PI * Math.max(3, disc(permitOf(s))) ** 2, sea: () => 420}[layer]()) * (layer === 'permits' ? 1 : u * u);
+  const big_ = (all ? 1.02 : 1.3) * u, shape = (s) => layer === 'sea' ? hayop.icon[s.r.hayop] : d3.symbol({dams: d3.symbolCircle, taps: d3.symbolSquare, projects: d3.symbolDiamond, permits: d3.symbolCircle}[layer], area(s))(), hollow = (s) => layer === 'projects' && s.r.status === 'proposed';
+  const ink = (s) => layer === 'sea' ? '#f2fbf9' : layer === 'dams' ? tone(s.r) : layer === 'taps' ? OWNER[s.r.owner] : layer === 'projects' ? 'var(--flow)' : state.use ? TYPES[state.use][0] : '#8fe3f0';
+  const marks = svg.append('g').selectAll('path').data(st).join('path').attr('d', shape).style('fill', (s) => hollow(s) ? '#072c49' : ink(s)).style('fill-opacity', layer === 'permits' ? .72 : (s) => hollow(s) ? .7 : 1).style('stroke', (s) => hollow(s) ? ink(s) : '#03203a').style('stroke-width', (s) => hollow(s) ? 1.8 : 1.3);
+  const halo = (t, w) => t.style('paint-order', 'stroke').style('stroke', '#03203a').style('stroke-width', w).style('stroke-linejoin', 'round').style('font-variant-numeric', 'tabular-nums');
   let val = null, names = null, towns = null;
   if (all) {
     names = halo(svg.append('g').selectAll('text').data([{k: 'luz', n: 'Luzon', at: [122.75, 17.6]}, {k: 'vis', n: 'Visayas', at: [126.85, 13.45], end: 1}, {k: 'min', n: 'Mindanao', at: [122.35, 5.75]}]).join('text').attr('class', 'wl-pickgrid').attr('text-anchor', (d) => d.end ? 'end' : 'start'), 3);
@@ -62,7 +74,7 @@ function buildMap(el, old) {
   const move = (t, q) => `translate(${t.applyX(q[0]).toFixed(1)},${t.applyY(q[1]).toFixed(1)})`, grow = (z) => layer === 'permits' ? Math.min(3, 1 + (z - 1) * .3) : Math.min(2, 1 + (z - 1) * .17);
   let t = d3.zoomIdentity; const picked = () => st.find((s) => state.spot && s.id === state.spot.id);
   const place = () => {
-    const s = grow(t.k); geo.attr('transform', t); marks.attr('transform', (d) => move(t, at.get(d)) + ` scale(${s.toFixed(2)})`);
+    const s = grow(t.k); geo.attr('transform', t); marks.attr('transform', (d) => move(t, at.get(d)) + ` scale(${(layer === 'sea' ? s * big_ : s).toFixed(2)})`);
     if (names) names.attr('transform', (d) => move(t, proj(d.at))); if (towns) towns.attr('transform', (d) => move(t, proj([d[1], d[2]])));
     tags.selectAll('text').attr('transform', (d) => move(t, at.get(d.s)));
     const p = picked(); ring.style('display', p ? null : 'none'); if (p) ring.attr('transform', move(t, at.get(p))).attr('r', 5 + Math.sqrt(area(p) / Math.PI) * s * 1.15);
@@ -101,7 +113,7 @@ function buildMap(el, old) {
   svg.on('pointermove', (e) => { // a mouse gets a preview; a tap or click opens the full card
     if (e.pointerType !== 'mouse' || e.buttons) return tip.hide();
     const [x, y] = d3.pointer(e, svg.node()), f = el.clientWidth / W, s = hitAt(x, y, 14); svg.style('cursor', s ? 'pointer' : t.k > 1.01 ? 'grab' : null); if (!s) return tip.hide();
-    const q = t.apply(at.get(s)); tip.show(q[0] * f, q[1] * f + 8, s.name, [[ink(s), layer === 'dams' ? f2(s.r.level_m) + ' m' : layer === 'permits' ? f0(permitOf(s)) + ' m³ a second' : fml(s.size) + ' ML a day', ''], [null, 'Click for details', '']]);
+    const q = t.apply(at.get(s)); tip.show(q[0] * f, q[1] * f + 8, s.name, [[ink(s), layer === 'dams' ? f2(s.r.level_m) + ' m' : layer === 'sea' ? s.r.what : layer === 'permits' ? f0(permitOf(s)) + ' m³ a second' : fml(s.size) + ' ML a day', ''], [null, 'Click for details', '']]);
   }).on('pointerleave', () => tip.hide());
   let last = 0, spot = [0, 0];
   svg.on('click', (e) => {

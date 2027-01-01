@@ -50,6 +50,8 @@ function card(focus) {
     size = fml(r.ml_day) + ' million litres a day · ' + (r.status === 'building' ? 'being built' : 'proposed'); row('Water from', r.kind); row('Target', r.when); row('Source', r.source, r.url); row('On the map', s.lat == null ? 'No single place, so it isn’t shown' : 'Placed roughly');
     const b = add('', () => { tick(r.project, !state.ticks.has(r.project)); label(); }), label = () => { const on = state.ticks.has(r.project); b.textContent = on ? 'Ticked: take it off' : 'Tick it to add it up'; b.setAttribute('aria-pressed', String(on)); }; label();
     add('All projects', () => { state.plan = r.status; controls(); dash.draw('plan-rows'); friendly.reveal($('planned')); });
+  } else if (s.layer === 'sea') {
+    size = r.what; row('When', r.when); row('Source', r.source, r.url); add('About the ' + r.title.toLowerCase(), () => dagat.meet(r.hayop)); top.prepend(dagat.icon(r.hayop));
   } else {
     size = f0(s.size) + ' m³ a second in permits'; USES.forEach(([n, k]) => row(n, (r[k] < 10 ? f1 : f0)(r[k] || 0) + ' m³/s')); add('All permits', () => friendly.reveal($('uses')));
   }
@@ -74,7 +76,7 @@ dash.draw('mapkey', (el) => {
   const seen = spots().filter((s) => s.layer === 'dams' && (state.isle === 'all' || s.isle === state.isle)).map((s) => toneOf(s.r));
   el.replaceChildren(...({
     dams: () => TONES.filter(([k]) => seen.includes(k)).map(([k, t, c]) => chip(t, c, state.tone === k, flip('tone', k))),
-    taps: () => [],
+    taps: () => [], sea: () => [],
     projects: () => [chip('Being built', 'var(--flow)', state.status === 'building', flip('status', 'building'), d3.symbolDiamond), chip('Proposed', 'var(--flow)', state.status === 'proposed', flip('status', 'proposed'), d3.symbolDiamond, true)],
     permits: () => USES.map(([n]) => chip(n, TYPES[n][0], state.use === n, () => layer('permits', {use: state.use === n ? null : n}, false), TYPES[n][1]))
   }[state.layer])());
@@ -87,14 +89,14 @@ $('zoom-in').addEventListener('click', () => mapView.by(2)); $('zoom-out').addEv
 let index = null, from = null;
 function build() {
   const all = spots(); if (index && from === all) return index; if (!all.length) return []; from = all;
-  const kind = {dams: (s) => 'Dam or lake · ' + f1(s.r.level_m) + ' m', taps: (s) => 'Utility · ' + s.r.area, projects: (s) => 'Project, ' + (s.r.status === 'building' ? 'being built' : 'proposed') + ' · ' + fml(s.size) + ' ML a day', permits: (s) => 'Water permits · ' + f0(s.size) + ' m³ a second'};
+  const kind = {dams: (s) => 'Dam or lake · ' + f1(s.r.level_m) + ' m', taps: (s) => 'Utility · ' + s.r.area, projects: (s) => 'Project, ' + (s.r.status === 'building' ? 'being built' : 'proposed') + ' · ' + fml(s.size) + ' ML a day', permits: (s) => 'Water permits · ' + f0(s.size) + ' m³ a second', sea: (s) => s.r.what};
   index = [...TOWN.map((t) => ({type: 'town', name: t[0], sub: 'Water from ' + townText(t), town: t, n: ' ' + norm(t[0]), key: ' ' + norm(t[0])})),
-    ...all.map((s) => ({type: s.layer, name: s.name, sub: kind[s.layer](s), spot: s, n: ' ' + norm(s.name), key: ' ' + norm([s.name, s.layer === 'taps' ? s.r.area + ' ' + (SHORT[s.id] || '') : s.layer === 'projects' ? s.r.kind : s.layer === 'dams' ? 'dam' : 'permits'].join(' '))}))];
+    ...all.map((s) => ({type: s.layer, name: s.name, sub: kind[s.layer](s), spot: s, n: ' ' + norm(s.name), key: ' ' + norm([s.name, s.layer === 'taps' ? s.r.area + ' ' + (SHORT[s.id] || '') : s.layer === 'projects' ? s.r.kind : s.layer === 'dams' ? 'dam' : s.layer === 'sea' ? 'sea life marine ' + {pawikan: 'turtle', butanding: 'whale shark', lawihan: 'thresher shark', dugong: 'sea cow'}[s.r.hayop] : 'permits'].join(' '))}))];
   return index;
 }
 function search(text, most = 7) {
   const q = norm(text), want = q.split(' ').filter(Boolean); if (!q) return [];
-  const rank = {town: 30, dams: 26, taps: 24, projects: 10, permits: 0}, score = (x) => (x.n === ' ' + q ? 90 : 0) + (x.n.startsWith(' ' + q) ? 60 : want.every((w) => x.n.includes(' ' + w)) ? 40 : 0) + rank[x.type];
+  const rank = {town: 30, dams: 26, taps: 24, projects: 10, sea: 8, permits: 0}, score = (x) => (x.n === ' ' + q ? 90 : 0) + (x.n.startsWith(' ' + q) ? 60 : want.every((w) => x.n.includes(' ' + w)) ? 40 : 0) + rank[x.type];
   return build().filter((x) => want.every((w) => x.key.includes(' ' + w))).map((x) => [score(x), x]).sort((a, b) => b[0] - a[0]).slice(0, most).map((x) => x[1]);
 }
 const open = (x) => show(x.town ? find('taps', x.town[1][0]) : x.spot);
@@ -105,7 +107,7 @@ function choose(x) { field_.value = ''; shutMenu(); field_.blur(); open(x); }
 field_.addEventListener('input', () => {
   hits = search(field_.value); on = -1; if (!norm(field_.value)) { shutMenu(); return; }
   menu.replaceChildren(...(hits.length ? hits.map((x, i) => {
-    const li = make('li'), t = make('span', '', x.name); li.id = 'find-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false'); t.append(make('small', '', x.sub)); li.append(make('i', 'wl-dot ' + x.type), t);
+    const li = make('li'), t = make('span', '', x.name); li.id = 'find-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false'); t.append(make('small', '', x.sub)); const dot = make('i', 'wl-dot ' + x.type); if (x.type === 'sea') dot.append(dagat.icon(x.spot.r.hayop)); li.append(dot, t);
     li.addEventListener('pointerdown', (e) => e.preventDefault()); li.addEventListener('click', () => choose(x)); return li;
   }) : [make('li', 'none', 'Nothing on this page matches. It covers seven utilities, so many towns aren’t here.')]));
   menu.hidden = false; field_.setAttribute('aria-expanded', 'true');
@@ -121,7 +123,7 @@ document.querySelector('.wl-find').addEventListener('submit', (e) => { e.prevent
 
 // ---- the section bar, shown once the island buttons scroll away
 const bar = $('bar'), chips = $('bar-chips'), isle = $('bar-isle');
-const SECTIONS = [['now', 'Water now'], ['map', 'Map'], ['mix', 'Where it goes'], ['dams', 'Dam levels'], ['panel', 'Today'], ['g-supply', 'Who supplies it'], ['g-plans', 'New projects'], ['g-permits', 'Permits'], ['g-years', 'The years'], ['g-method', 'The estimate'], ['official', 'Sources']];
+const SECTIONS = [['now', 'Water now'], ['map', 'Map'], ['mix', 'Where it goes'], ['dams', 'Dam levels'], ['panel', 'Today'], ['sea', 'Sea life'], ['g-supply', 'Who supplies it'], ['g-plans', 'New projects'], ['g-permits', 'Permits'], ['g-years', 'The years'], ['g-method', 'The estimate'], ['official', 'Sources']];
 const jump = SECTIONS.filter(([id]) => $(id)).map(([id, text]) => { const b = make('button', '', text); b.type = 'button'; b.addEventListener('click', () => { const g = $(id); if (g.matches('details')) friendly.open(g); friendly.reveal(g); }); return {id, b}; });
 chips.append(...jump.map((j) => j.b)); isle.addEventListener('change', () => { pickIsle(isle.value); letGo(); }); SET.push('bar-isle'); dash.draw('bar-isle', (el) => { el.value = state.isle; });
 let ticking = false, here = null;

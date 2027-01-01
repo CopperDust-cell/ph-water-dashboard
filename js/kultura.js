@@ -1,4 +1,4 @@
-/* The Filipino side of the page: the greeting, the plain answer in Filipino and the weave patterns. Needs page.js, wall.js and friendly.js. */
+/* The Filipino side of the page: the greeting and the plain answer in Filipino. Needs page.js, wall.js and friendly.js. */
 (() => {
 const $ = (id) => document.getElementById(id), live = (name, fn) => { LIVE.push(name); dash.draw(name, fn); }, set = (name, fn) => { SET.push(name); dash.draw(name, fn); };
 // ---- greeting: Filipino for the whole country and Luzon, Cebuano for Visayas and Mindanao
@@ -9,9 +9,6 @@ live('bati', (el) => {
   const {md, hour} = today(), lang = state.isle === 'vis' || state.isle === 'min' ? 'ceb' : 'fil', part = hour < 4 || hour >= 18 ? 3 : hour < 11 ? 0 : hour < 13 ? 1 : 2, wish = WISH.find(([on]) => on(md));
   el.lang = lang; el.textContent = HELLO[lang][part] + '! ' + (wish ? wish[lang === 'ceb' ? 2 : 1] : lang === 'ceb' ? 'Kumusta ang atong tubig?' : 'Kumusta ang tubig natin?');
 });
-// The parol is a Christmas star lantern. Christmas in the Philippines starts in September.
-$('parol').toggleAttribute('hidden', !((d) => d >= 901 || d <= 106)(today().md));
-
 // ---- the plain answer in Filipino
 const BUWAN = ['Enero', 'Pebrero', 'Marso', 'Abril', 'Mayo', 'Hunyo', 'Hulyo', 'Agosto', 'Setyembre', 'Oktubre', 'Nobyembre', 'Disyembre'], petsa = (s) => Number(s.slice(8)) + ' ' + BUWAN[Number(s.slice(5, 7)) - 1] + ' ' + s.slice(0, 4);
 set('sagot', (el) => {
@@ -26,6 +23,4 @@ set('sagot-2', (el) => {
 // ---- the part of the day under the chart
 const BUHAY = [[6, 'Madaling-araw', 'Tanks often refill while people sleep.'], [11, 'Umaga', 'Baths, cooking and laundry often start the day.'], [13, 'Tanghali', 'Midday often means cooking and washing dishes.'], [18, 'Hapon', 'Plants often get watered, and laundry gets rinsed.'], [24, 'Gabi', 'Dinner, dishes and evening baths often come now.']];
 live('buhay', (el) => { el.hidden = !isDay(); const [, name, text] = BUHAY.find(([h]) => state.slot / 12 < h) || BUHAY[4], b = document.createElement('b'); b.lang = 'fil'; b.textContent = name + '. '; el.replaceChildren(b, text + ' The line is even because no hourly data was found.'); });
-// ---- the weave band shows the island group picked
-set('habi', (el) => { el.dataset.weave = state.isle; });
 })();
