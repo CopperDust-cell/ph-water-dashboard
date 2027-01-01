@@ -6,13 +6,13 @@
 <title>Philippine Water: use, supply and dam levels</title>
 <meta name="description" content="Tap water, all water and dam levels in Luzon, Visayas and Mindanao, with a 2026 estimate. An independent, free page built from PSA, PAGASA, World Bank and utility figures.">
 <meta name="author" content="Aldrich Fenix">
-<meta name="theme-color" content="#082c35">
+<meta name="theme-color" content="#7fe3d8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Philippine Water">
 <meta property="og:description" content="Tap water, all water and dam levels in Luzon, Visayas and Mindanao, with a 2026 estimate.">
 <meta property="og:url" content="https://copperdust-cell.github.io/ph-water-dashboard/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c5 7 9 11.500 9 16.500a9 9 0 0 1-18 0C7 14.500 11 10 16 3z' fill='%238fe3f0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=20261231c">
+<link rel="stylesheet" href="css/style.css?v=20270101a">
 </head>
 <body>
 <p id="load-msg" role="status" hidden>Part of this page didn’t load. Check your connection, then refresh.</p>
@@ -20,21 +20,23 @@
 <a class="skip" href="#now">Skip to the main numbers</a>
 <div class="pg">
   <nav class="wl-bar" id="bar" aria-label="Sections of this page" hidden>
+    <span class="paw" id="paw" aria-hidden="true"><svg class="hay" viewBox="-14 -13 28 26" aria-hidden="true"><path data-hayop="pawikan"/></svg></span>
     <select id="bar-isle" data-draw="bar-isle" aria-label="Island group"><option value="all">All</option><option value="luz">Luzon</option><option value="vis">Visayas</option><option value="min">Mindanao</option></select>
     <div class="wl-bar-chips" id="bar-chips"></div>
   </nav>
+  <div class="dagat" id="dagat" data-draw="araw" data-own aria-hidden="true"><svg class="ilalim"></svg><i class="ilaw a"></i><i class="ilaw b"></i><svg class="langoy" data-draw="kasama"></svg><i class="alon likod"></i><i class="alon"></i></div>
   <header class="wl-top" id="top">
-    <h1 class="wl-h1"><svg class="parol" id="parol" viewBox="0 0 40 46" width="34" height="39" aria-hidden="true" hidden><circle cx="20" cy="18" r="16.5" fill="none" stroke="#f3eedd" stroke-width="1.6"/><path d="M20 1.5 24.9 12.6 36.6 13.3 27.7 21 30.6 32.6 20 26.3 9.4 32.6 12.3 21 3.4 13.3 15.1 12.6Z" fill="#ffcf4a"/><path d="M20 1.5V26.3L15.1 12.6ZM36.6 13.3 20 18 27.7 21ZM9.4 32.6 20 18 12.3 21ZM3.4 13.3 20 18 15.1 12.6ZM30.6 32.6 20 18 20 26.3Z" fill="#e0483f"/><path d="M9.4 33 6.5 45M10.6 33 10.5 45M30.6 33 33.5 45M29.4 33 29.5 45" stroke="#ff9d3c" stroke-width="1.8" stroke-linecap="round"/></svg>Philippine Water</h1>
-    <div class="tools"><button type="button" id="help-btn" aria-expanded="false" aria-controls="help">Help</button><button type="button" id="big" aria-pressed="false">Larger text</button><button type="button" id="share">Share</button></div>
+    <h1 class="wl-h1">Philippine Water</h1>
     <p class="bati" data-draw="bati" lang="fil"></p>
-    <div class="wl-date"><span class="hd-lab">Estimate for</span> <b class="wl-clock" data-draw="clock"></b> <span class="hd-day"><span data-draw="clock-date">—</span>, Manila<span data-draw="sun"></span></span></div>
+    <div class="lane" id="lane"><p id="lane-tip">Tap the water. The pawikan will follow.</p><button type="button" id="dagat-stop" aria-pressed="false" aria-label="Stop the sea from moving">❚❚</button></div>
+    <div class="wl-date"><span class="hd-now"><span class="hd-lab">Estimate for</span> <b class="wl-clock" data-draw="clock"></b></span> <span class="hd-day"><span data-draw="clock-date">—</span>, Manila<span data-draw="sun"></span></span></div>
+    <div class="tools"><button type="button" id="help-btn" aria-expanded="false" aria-controls="help">Help</button><button type="button" id="big" aria-pressed="false">Larger text</button><button type="button" id="share">Share</button></div>
     <div class="wl-name">
       <button type="button" class="wl-chip term" data-term="estimate" data-est="yes">Estimated, not metered</button>
       <span class="wl-chip" data-est="no" hidden>PSA figures for <span data-draw="chip-year">—</span></span>
       <p class="wl-by">Designed by Aldrich Fenix and assisted by Claude Code</p>
       <span class="share-msg" id="share-ok" role="status" hidden>Link copied.</span><span class="share-msg" id="share-no" role="status" hidden>Copy the address from your browser to share it.</span>
     </div>
-    <div class="habi" data-draw="habi" aria-hidden="true"><i class="h-luz"></i><i class="h-vis"></i><i class="h-min"></i></div>
   </header>
 
   <div class="hello" id="hello" hidden><p>New here?</p><button type="button" id="hello-show">Show me</button><button type="button" id="hello-no">Skip</button></div>
@@ -58,13 +60,14 @@
   </div>
 
   <div class="wl-isles" role="group" aria-label="Island group, with its water use">
-    <button type="button" class="h-all" data-isle-pick="all" aria-pressed="true"><span class="tatlo" aria-hidden="true"><i class="h-luz"></i><i class="h-vis"></i><i class="h-min"></i></span>All</button>
-    <button type="button" class="h-luz" data-isle-pick="luz" aria-pressed="false">Luzon</button>
-    <button type="button" class="h-vis" data-isle-pick="vis" aria-pressed="false">Visayas</button>
-    <button type="button" class="h-min" data-isle-pick="min" aria-pressed="false">Mindanao</button>
+    <button type="button" data-isle-pick="all" aria-pressed="true"><svg class="hay" viewBox="-14 -13 28 26" aria-hidden="true"><path data-hayop="pawikan"/></svg>All</button>
+    <button type="button" data-isle-pick="luz" aria-pressed="false"><svg class="hay" viewBox="-14 -13 28 26" aria-hidden="true"><path data-hayop="butanding"/></svg>Luzon</button>
+    <button type="button" data-isle-pick="vis" aria-pressed="false"><svg class="hay" viewBox="-14 -13 28 26" aria-hidden="true"><path data-hayop="lawihan"/></svg>Visayas</button>
+    <button type="button" data-isle-pick="min" aria-pressed="false"><svg class="hay" viewBox="-14 -13 28 26" aria-hidden="true"><path data-hayop="dugong"/></svg>Mindanao</button>
   </div>
 
   <div class="say" id="say">
+    <i class="say-tubig" data-draw="say-tubig" data-own aria-hidden="true" hidden></i>
     <p class="sagot" data-draw="sagot" lang="fil"></p>
     <p class="sagot-2" data-draw="sagot-2" lang="fil"></p>
     <p data-draw="plain" aria-live="polite"></p>
@@ -76,30 +79,32 @@
   <main>
   <div class="wl">
     <div class="wl-side">
-    <section class="wl-map" id="map" aria-label="Map of dams, utilities, projects and permits">
+    <section class="wl-map" id="map" aria-label="Map of dams, utilities, projects, permits and sea life">
       <form class="wl-find" role="search">
         <label class="wl-sr" for="find">Find your town, a dam, a utility or a project</label>
         <input id="find" type="search" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Find your town, a dam or a utility">
         <ul id="find-list" role="listbox" aria-label="Matches" hidden></ul>
       </form>
-      <div class="wl-ctl wl-layers four" role="group" aria-label="What to show on the map">
+      <div class="wl-ctl wl-layers" role="group" aria-label="What to show on the map">
         <button type="button" data-layer="dams" aria-pressed="true">Dams<small>levels</small></button>
         <button type="button" data-layer="taps" aria-pressed="false">Tap water<small>utilities</small></button>
         <button type="button" data-layer="projects" aria-pressed="false">Projects<small>planned</small></button>
         <button type="button" data-layer="permits" aria-pressed="false">Permits<small>by use</small></button>
+        <button type="button" class="wide" data-layer="sea" aria-pressed="false"><svg class="hay" viewBox="-14 -13 28 26" aria-hidden="true"><path data-hayop="pawikan"/></svg><span>Sea life<small lang="fil">buhay-dagat</small></span></button>
       </div>
       <div class="wl-stage">
         <div data-draw="map" style="min-height:290px;position:relative"></div>
         <div class="wl-zoom" role="group" aria-label="Zoom the map"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out" disabled>−</button><button type="button" id="zoom-all" disabled>Reset</button></div>
       </div>
       <div class="wl-pick" id="pick" role="region" aria-label="Details of the picked place" aria-live="polite" hidden></div>
-      <p class="wl-tip"><span data-layer-note="dams" data-isle="all luz min">Tap a dam for its level. Pinch or press + to zoom in.</span><span data-layer-note="dams" data-isle="vis" hidden>PAGASA’s list has no dam in Visayas. Try Tap water, Projects or Permits.</span><span data-layer-note="taps" hidden>Tap a utility to see what it supplies.</span><span data-layer-note="projects" hidden>Tap a project for its size and target. Hollow marks are only proposed.</span><span data-layer-note="permits" hidden>Circles show how much water users may take in each region, in m³ a second.</span></p>
+      <p class="wl-tip"><span data-layer-note="dams" data-isle="all luz min">Tap a dam for its level. Pinch or press + to zoom in.</span><span data-layer-note="dams" data-isle="vis" hidden>PAGASA’s list has no dam in Visayas. Try Tap water, Projects, Permits or Sea life.</span><span data-layer-note="taps" hidden>Tap a utility to see what it supplies.</span><span data-layer-note="projects" hidden>Tap a project for its size and target. Hollow marks are only proposed.</span><span data-layer-note="permits" hidden>Circles show how much water users may take in each region, in m³ a second.</span><span data-layer-note="sea" hidden>Tap an animal to see where people meet it. Keep your distance if you go.</span></p>
       <div class="wl-key2" data-draw="mapkey" data-own role="group" aria-label="Show only one kind"></div>
       <details class="wl-how"><summary>About this map</summary>
         <p class="wl-cap" data-layer-note="dams">Dots are the dams on PAGASA’s list, plus Lake Lanao and Pulangi from a news report. The colour shows how far the water is from its <button type="button" class="term" data-term="nhwl">normal high level</button>. PAGASA’s list has no dam in Visayas.</p>
         <p class="wl-cap" data-layer-note="taps" hidden>These seven utilities cover about <b data-draw="u-share">—</b> of the piped water PSA counts nationwide. The marks are sized by how much they supply a day.</p>
         <p class="wl-cap" data-layer-note="projects" hidden>Projects that serve several towns have no single place, so they are only in the list under “New water projects”.</p>
         <p class="wl-cap" data-layer-note="permits" hidden>From a 2023 World Bank paper. Its 12 regions are placed roughly. These <button type="button" class="term" data-term="permit">permits</button> also set the island split under “All water now” and “By year”.</p>
+        <p class="wl-cap" data-layer-note="sea" hidden>These are six well-known places, not every place where the animals live.</p>
         <p class="wl-cap">All positions are approximate. Map outline: Natural Earth.</p>
       </details>
     </section>
@@ -238,6 +243,20 @@
       </div>
     </div>
   </div>
+
+  <section class="sea" id="sea">
+    <h2 class="sea-h">Life in the sea<span class="fil" lang="fil">Mga kasama natin sa dagat</span></h2>
+    <p class="pg-sub">Used water runs to rivers and then to the sea, where these four live.</p>
+    <div class="sea-pick" id="sea-pick" role="group" aria-label="Animal"></div>
+    <div class="sea-in">
+      <div class="sea-tank" id="sea-tank" aria-hidden="true"><i class="ilaw a"></i><svg></svg></div>
+      <div id="sea-facts" aria-live="polite"></div>
+    </div>
+    <div class="sea-drain">
+      <h3>From your drain to the sea<span class="fil" lang="fil">Mula lababo hanggang dagat</span></h3>
+      <p>Maynilad put its sewerage coverage at <b>27.7%</b> in September 2026. Another measure, sanitation coverage, was <b>68%</b>. That one includes emptying septic tanks. <a href="https://tribune.net.ph/2026/11/05/maynilad-net-income-climbs-102-to-p126b" target="_blank" rel="noopener">Daily Tribune</a></p>
+    </div>
+  </section>
 
   <div class="grp-top"><h2>More details<span class="fil" lang="fil">Marami pang detalye</span></h2><button type="button" id="grp-all">Open all</button></div>
 
@@ -432,14 +451,9 @@
   <footer class="pg-foot" id="notes">
     <div class="alam"><p><b lang="fil">May kulang o mali ba?</b> Something missing or wrong? <a href="https://github.com/CopperDust-cell/ph-water-dashboard/issues" target="_blank" rel="noopener">Say so on GitHub</a>. For electricity, see the <a href="https://copperdust-cell.github.io/ph-grid-dashboard/" target="_blank" rel="noopener">Philippine Grid dashboard</a>.</p></div>
     <p>A free, independent page, not a publication of PSA, PAGASA, NWRB, MWSS, the World Bank or the utilities.</p>
-    <details class="wl-how" id="patterns"><summary>The patterns on this page</summary>
-    <p>Each island group has a pattern, inspired by the work of Filipino weavers and boatbuilders. They were drawn for this page’s sister, the Philippine Grid dashboard.</p>
-    <ul class="swatches">
-      <li><i class="h-luz"></i><span><b>Luzon: binakol</b>A whirlwind weave from Ilocos and Abra. Its dizzying squares were said to confuse and drive away bad spirits.</span></li>
-      <li><i class="h-vis"></i><span><b>Visayas: banig</b>A sleeping mat handwoven from dyed strips. Basey, in Samar, is known for banig made of tikog, a local reed.</span></li>
-      <li><i class="h-min"></i><span><b>Mindanao: vinta</b>A boat with bright striped sails, made by the Sama-Bajau, Tausug and Yakan peoples of the Sulu Archipelago and nearby coasts.</span></li>
-    </ul>
-    <p>The star beside the title is a <span lang="fil">parol</span>, a Christmas lantern. It appears from September to early January. The big sign borrows its look from jeepney route boards.</p>
+    <details class="wl-how" id="patterns"><summary>The sea on this page</summary>
+    <p>The header is a shallow lagoon seen from above, as from a <span lang="fil">bangka</span>. Its light follows the time in Manila. Each island group has its own animal: the <span lang="fil">butanding</span> for Luzon, the <span lang="fil">lawihan</span> for Visayas and the dugong for Mindanao. The <span lang="fil">pawikan</span> swims for the whole country.</p>
+    <p>The box under the island buttons fills to match Angat Dam, from its 180 m minimum up to its normal high level. The animals were drawn for this page and are not to scale with each other.</p>
     </details>
     <details class="wl-how" id="credits"><summary>Where every figure comes from, and its terms</summary>
 <dl class="pg-cred">
@@ -456,7 +470,9 @@
       <dt>Rain forecast</dt>
       <dd>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> and its free, non-commercial terms. <b>Changes:</b> the daily rain was added up over seven days. Your browser asks Open-Meteo for it, so Open-Meteo sees your internet address.</dd>
       <dt>Look and lettering</dt>
-      <dd>The design and patterns come from the <a href="https://github.com/CopperDust-cell/ph-grid-dashboard" target="_blank" rel="noopener">Philippine Grid dashboard</a>, by the same author. The sign lettering is <a href="https://www.npmjs.com/package/@fontsource/lilita-one" target="_blank" rel="noopener">Lilita One</a>, SIL Open Font License 1.1.</dd>
+      <dd>The sea animals and the lagoon were drawn for this page. The layout is shared with the <a href="https://github.com/CopperDust-cell/ph-grid-dashboard" target="_blank" rel="noopener">Philippine Grid dashboard</a>, by the same author. The large lettering is <a href="https://www.npmjs.com/package/@fontsource/bagel-fat-one" target="_blank" rel="noopener">Bagel Fat One</a>, SIL Open Font License 1.1.</dd>
+      <dt>Sea life</dt>
+      <dd>The environment department (DENR), news reports and research groups. Each fact is linked beside it under “Life in the sea”.</dd>
       <dt>Code</dt>
       <dd>© 2026 Aldrich Fenix, <a href="https://github.com/CopperDust-cell/ph-water-dashboard" target="_blank" rel="noopener">on GitHub</a> under the MIT license. That license covers the code only. The data keeps the terms above.</dd>
     </dl>
@@ -467,6 +483,7 @@
   
     </details>
   </footer>
+  <div class="sahig" id="sahig" aria-hidden="true"></div>
 
   <div class="word" id="word" role="dialog" aria-labelledby="word-name" hidden><h3 id="word-name"></h3><p id="word-text"></p><button type="button" id="word-close">Close</button></div>
   <button type="button" class="ch-open" id="chat-open" aria-expanded="false" aria-controls="chat" aria-label="Ask about this page" hidden><span class="full">Ask about this page</span><span class="mini">Ask</span></button>
@@ -481,17 +498,19 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous" onerror="document.getElementById('load-msg').hidden=false"></script>
-<script src="js/geo.js?v=20261231c"></script>
-<script src="js/dash.js?v=20261231c"></script>
-<script src="js/calc.js?v=20261231c"></script>
-<script src="js/page.js?v=20261231c"></script>
-<script src="js/charts.js?v=20261231c"></script>
-<script src="js/map.js?v=20261231c"></script>
-<script src="js/explore.js?v=20261231c"></script>
-<script src="js/wall.js?v=20261231c"></script>
-<script src="js/friendly.js?v=20261231c"></script>
-<script src="js/kultura.js?v=20261231c"></script>
-<script src="js/rain.js?v=20261231c"></script>
-<script src="js/chat.js?v=20261231c"></script>
+<script src="js/geo.js?v=20270101a"></script>
+<script src="js/hayop.js?v=20270101a"></script>
+<script src="js/dash.js?v=20270101a"></script>
+<script src="js/calc.js?v=20270101a"></script>
+<script src="js/page.js?v=20270101a"></script>
+<script src="js/charts.js?v=20270101a"></script>
+<script src="js/map.js?v=20270101a"></script>
+<script src="js/explore.js?v=20270101a"></script>
+<script src="js/wall.js?v=20270101a"></script>
+<script src="js/friendly.js?v=20270101a"></script>
+<script src="js/kultura.js?v=20270101a"></script>
+<script src="js/dagat.js?v=20270101a"></script>
+<script src="js/rain.js?v=20270101a"></script>
+<script src="js/chat.js?v=20270101a"></script>
 </body>
 </html>
