@@ -1,19 +1,20 @@
 {
 "dams_new": [
- {"id": "ambuklao", "dam": "Ambuklao", "date": "2026-12-31", "level_m": 748.8, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": 0, "added_at": "2026-12-31T00:36:11Z"},
- {"id": "angat", "dam": "Angat", "date": "2026-12-31", "level_m": 214.13, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.07, "added_at": "2026-12-31T00:36:11Z"},
- {"id": "binga", "dam": "Binga", "date": "2026-12-31", "level_m": 570.01, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.09, "added_at": "2026-12-31T00:36:11Z"},
- {"id": "caliraya", "dam": "Caliraya", "date": "2026-12-31", "level_m": 286.15, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.06, "added_at": "2026-12-31T00:36:11Z"},
- {"id": "ipo", "dam": "Ipo", "date": "2026-12-31", "level_m": 100.83, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.01, "added_at": "2026-12-31T00:36:11Z"},
- {"id": "la-mesa", "dam": "La Mesa", "date": "2026-12-31", "level_m": 79.78, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": 0, "added_at": "2026-12-31T00:36:11Z"},
- {"id": "magat", "dam": "Magat", "date": "2026-12-31", "level_m": 181.87, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.25, "added_at": "2026-12-31T00:36:11Z"},
- {"id": "pantabangan", "dam": "Pantabangan", "date": "2026-12-31", "level_m": 208.52, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.16, "added_at": "2026-12-31T00:36:11Z"},
- {"id": "san-roque", "dam": "San Roque", "date": "2026-12-31", "level_m": 269.16, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.29, "added_at": "2026-12-31T00:36:11Z"}
+ {"id": "ambuklao", "dam": "Ambuklao", "date": "2027-01-01", "level_m": 748.86, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": 0.06, "added_at": "2027-01-01T00:24:11Z"},
+ {"id": "angat", "dam": "Angat", "date": "2027-01-01", "level_m": 214.07, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.06, "added_at": "2027-01-01T00:24:11Z"},
+ {"id": "binga", "dam": "Binga", "date": "2027-01-01", "level_m": 570.1, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": 0.09, "added_at": "2027-01-01T00:24:11Z"},
+ {"id": "caliraya", "dam": "Caliraya", "date": "2027-01-01", "level_m": 286.38, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": 0.23, "added_at": "2027-01-01T00:24:11Z"},
+ {"id": "ipo", "dam": "Ipo", "date": "2027-01-01", "level_m": 100.68, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.15, "added_at": "2027-01-01T00:24:11Z"},
+ {"id": "la-mesa", "dam": "La Mesa", "date": "2027-01-01", "level_m": 79.75, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.03, "added_at": "2027-01-01T00:24:11Z"},
+ {"id": "magat", "dam": "Magat", "date": "2027-01-01", "level_m": 181.87, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": 0, "added_at": "2027-01-01T00:24:11Z"},
+ {"id": "pantabangan", "dam": "Pantabangan", "date": "2027-01-01", "level_m": 208.34, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.18, "added_at": "2027-01-01T00:24:11Z"},
+ {"id": "san-roque", "dam": "San Roque", "date": "2027-01-01", "level_m": 268.82, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood", "change_24h_m": -0.34, "added_at": "2027-01-01T00:24:11Z"}
 ],
 "angat_daily": [
  {"id": "2026-12-29", "date": "2026-12-29", "level_m": 214.2, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood"},
  {"id": "2026-12-30", "date": "2026-12-30", "level_m": 214.2, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood"},
- {"id": "2026-12-31", "date": "2026-12-31", "level_m": 214.13, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood"}
+ {"id": "2026-12-31", "date": "2026-12-31", "level_m": 214.13, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood"},
+ {"id": "2027-01-01", "date": "2027-01-01", "level_m": 214.07, "source": "PAGASA", "url": "https://pagasa.dost.gov.ph/flood"}
 ],
 "forecast_new": [],
 "utility_new": [
@@ -23,6 +24,6 @@
 ],
 "allocation_new": [],
 "lastcheck": [
- {"id": "latest", "checked_at": "2026-12-31T05:38:44Z"}
+ {"id": "latest", "checked_at": "2027-01-01T00:24:11Z"}
 ]
 }
